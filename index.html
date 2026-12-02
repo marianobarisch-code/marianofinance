@@ -593,8 +593,22 @@ main{max-width:1100px;margin:0 auto;padding:1.75rem 1.5rem;}
 .fam-title{font-size:13px;font-weight:700;}
 .fam-cur .ex-scope-btn{flex:none;padding:5px 12px;font-size:12px;}
 .fam-cur .ex-scope-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
-.fam-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px;}
+.fam-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px;}
 @media(max-width:640px){.fam-grid{grid-template-columns:1fr;}}
+.bp-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+.bp-toggle{display:inline-flex;background:var(--surface2);border-radius:8px;padding:2px;}
+.bp-toggle button{border:none;background:none;padding:5px 16px;font-size:12px;font-weight:600;color:var(--text3);border-radius:6px;cursor:pointer;font-family:inherit;}
+.bp-toggle button.active{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12);}
+.bp-nav{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);font-weight:500;}
+.bp-nav button{border:1px solid var(--border);background:var(--surface);border-radius:6px;width:26px;height:26px;cursor:pointer;color:var(--text2);font-size:15px;line-height:1;padding:0;}
+.bp-nav button:disabled{opacity:.3;cursor:default;}
+.bp-nav.month button{display:none;}
+.bsum-mark.bp-today{background:var(--text2);}
+.bp-charts-btn{display:block;margin:1rem 0 0;border:1px solid var(--border);background:var(--surface);color:var(--text2);padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;}
+.bp-charts-btn:hover{color:var(--primary);border-color:var(--primary);}
+#chartsModal .charts-grid{margin:0;}
+.ex-hogar-hint{font-size:11.5px;color:var(--amber);background:var(--amber-bg);border-radius:6px;padding:6px 9px;margin-top:6px;line-height:1.4;}
+.budget-mon-note{font-size:10px;color:var(--text3);margin-top:4px;}
 .fam-card.maria{background:var(--green-bg);border-color:#cfe7da;}
 .fam-card .metric-value{font-size:20px;}
 .xp-month-title{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);font-weight:600;margin-bottom:6px;}
@@ -670,6 +684,9 @@ main{max-width:1100px;margin:0 auto;padding:1.75rem 1.5rem;}
 .fixed-3m-status{font-size:10px;display:block;margin-top:2px;font-weight:500;}
 .fixed-3m-status.paid{color:var(--green);}
 .fixed-3m-status.unpaid{color:var(--red);}
+.fixed-3m-status.est{color:var(--text3);font-style:italic;font-weight:400;}
+.fixed-3m-status.est.late{color:var(--amber);font-weight:500;}
+.fixed-table-3m tr.fixed-grp-head td{background:var(--surface2);}
 .fixed-3m-status.annual{color:var(--primary);font-style:italic;}
 .fixed-table-3m tr.sub-toggle td:first-child{cursor:pointer;color:var(--primary);font-weight:600;}
 .fixed-table-3m tr.sub-item td:first-child{padding-left:28px;font-weight:400;color:var(--text2);font-size:12px;}
@@ -877,13 +894,13 @@ main{max-width:1100px;margin:0 auto;padding:1.75rem 1.5rem;}
   <!-- TAB: BUDGET -->
   <div class="tab-panel" id="tab-budget">
     <div class="budget-subtabs">
-      <button class="budget-subtab active" data-bsub="todo" id="bsubTodo">📋 Todo</button>
-      <button class="budget-subtab" data-bsub="home" data-scope="mio" id="bsubPersonal">👤 Personal</button>
+      <button class="budget-subtab active" data-bsub="home" data-scope="mio" id="bsubPersonal">👤 Personal</button>
       <button class="budget-subtab" data-bsub="home" data-scope="casa" id="bsubFamily">🏠 Family Economy</button>
       <button class="budget-subtab" data-bsub="fijos">Gastos Fijos</button>
+      <button class="budget-subtab" data-bsub="todo" id="bsubTodo">📋 Todo</button>
     </div>
     <!-- TODO: vista unificada del mes (Casa + Personal + extraordinarios) -->
-    <div class="budget-subpanel active" id="bsub-todo">
+    <div class="budget-subpanel" id="bsub-todo">
       <div class="metrics-grid-2">
         <div class="metric-card">
           <div class="metric-label">Gastado este mes · todo (ARS)</div>
@@ -903,13 +920,13 @@ main{max-width:1100px;margin:0 auto;padding:1.75rem 1.5rem;}
         <div id="taList"></div>
       </div>
     </div>
-    <div class="budget-subpanel" id="bsub-home">
+    <div class="budget-subpanel active" id="bsub-home">
     <!-- 1. Metric cards -->
     <div id="famCurRow" style="display:none;">
       <span class="fam-title">🏠 Family Economy · <span id="famMonth"></span></span>
       <div class="ex-scope-toggle fam-cur" id="famCurToggle"><button type="button" class="ex-scope-btn active" data-cur="ARS">ARS $</button><button type="button" class="ex-scope-btn" data-cur="USD">USD</button></div>
     </div>
-    <div class="metrics-grid-2">
+    <div class="metrics-grid-2" id="bTopCards" style="display:none;">
       <div class="metric-card">
         <div class="metric-label" id="mTotalLabel">Total gastado (ARS)</div>
         <div class="metric-value" id="mTotal">—</div>
@@ -929,23 +946,27 @@ main{max-width:1100px;margin:0 auto;padding:1.75rem 1.5rem;}
     <div id="famExtras" style="display:none;">
       <div class="fam-grid">
         <div class="metric-card fam-card clickable" id="fcFixedCard" title="Ver qué lo compone"><div class="metric-label">Fijos + alquiler</div><div class="metric-value" id="fcFixed">—</div><div class="metric-sub" id="fcFixedSub">—</div><div class="metric-hint">ver ítems →</div></div>
-        <div class="metric-card fam-card"><div class="metric-label">Variables · quién puso</div><div class="metric-value" id="fcVar">—</div><div class="metric-sub" id="fcVarSub">—</div></div>
+        <div class="metric-card fam-card" style="display:none;"><div class="metric-label">Variables · quién puso</div><div class="metric-value" id="fcVar">—</div><div class="metric-sub" id="fcVarSub">—</div></div>
         <div class="metric-card fam-card maria"><div class="metric-label">A María le toca (25%)</div><div class="metric-value" id="fcMaria">—</div><div class="metric-sub" id="fcMariaSub">—</div></div>
       </div>
       <div class="card" id="fcFixedList" style="display:none;margin:-4px 0 14px;"></div>
     </div>
     <!-- Resumen del presupuesto variable vs meta del mes -->
     <div class="card" id="budgetSummaryCard">
+      <div class="bp-head">
+        <div class="bp-toggle" id="bpToggle"><button type="button" data-p="week" class="active">Semana</button><button type="button" data-p="month">Mes</button></div>
+        <div class="bp-nav"><button type="button" id="bpPrev" title="Semana anterior">‹</button><span id="bpRange">—</span><button type="button" id="bpNext" title="Semana siguiente">›</button></div>
+      </div>
       <div class="bsum-top">
         <div>
-          <div class="bsum-label" id="bsumLabel">Llevás gastado</div>
-          <div class="bsum-big"><span id="bsumProj">—</span> <small>de <span id="bsumBudget">—</span></small></div>
+          <div class="bsum-label" id="bsumLabel">Esta semana</div>
+          <div class="bsum-big"><span id="bsumProj">—</span> <small><span id="bsumOf">de</span> <span id="bsumBudget">—</span></small></div>
           <div class="bsum-sub" id="bsumSub">—</div>
         </div>
         <span class="bsum-pill" id="bsumPill"><i></i><span id="bsumVerdict">—</span></span>
       </div>
-      <div class="bsum-track"><div class="bsum-fill" id="bsumFill"></div></div>
-      <div class="bsum-foot"><span><b id="bsumPct">—</b> del tope usado</span><span>tope <b>100%</b></span></div>
+      <div class="bsum-track"><div class="bsum-fill" id="bsumFill"></div><div class="bsum-mark bp-today" id="bsumMark"></div></div>
+      <div class="bsum-foot"><span id="bsumFootL">—</span><span id="bsumFootR">—</span></div>
     </div>
     <!-- Budget grid + editor (protagonista, arriba) -->
     <div class="section-title">Presupuesto por categoría <span style="font-size:10px;color:var(--text3);font-weight:400;text-transform:none">— clic para detalle</span></div>
@@ -961,21 +982,19 @@ main{max-width:1100px;margin:0 auto;padding:1.75rem 1.5rem;}
     <!-- 3. Expense list (collapsible) -->
     <div class="card month-exp-card">
       <div class="card-title-row">
-        <div class="card-title">Gastos del mes — <span id="monthExpensesLabel"></span> <span style="font-size:10px;color:var(--text3);font-weight:400;text-transform:none">— más reciente arriba</span></div>
+        <div class="card-title"><span id="monthExpensesTitle">Gastos del mes</span> · <span id="monthExpensesLabel"></span> <span style="font-size:10px;color:var(--text3);font-weight:400;text-transform:none">— más reciente arriba</span></div>
         <button class="chart-toggle" id="expListToggle" aria-label="Colapsar lista">▾</button>
       </div>
       <div class="chart-body" id="expListBody">
         <div id="monthExpensesList"></div>
       </div>
     </div>
-    <!-- 4. Charts (collapsible together) -->
-    <div class="card-title-row" style="margin-top:1.2rem;margin-bottom:0.5rem;">
-      <div class="section-title" style="margin:0;">Gráficos</div>
-      <button class="chart-toggle" id="chartsGroupToggle" aria-label="Colapsar gráficos">▾</button>
-    </div>
+    <!-- 4. Charts: solo en pop-up -->
+    <button class="bp-charts-btn" id="chartsOpenBtn" type="button">📊 Ver gráficos</button>
+    <div class="modal-overlay" id="chartsModal"><div class="modal" style="max-width:780px;"><div class="modal-header"><div class="modal-title" id="chartsModalTitle">Gráficos</div><button class="modal-close" id="chartsModalClose">×</button></div><div class="modal-body">
     <div id="chartsGroupBody">
     <div class="charts-grid">
-      <div class="card chart-card" data-chart-key="pie">
+      <div class="card chart-card">
         <div class="card-title-row">
           <div class="card-title">Distribución por categoría <span style="font-size:10px;color:var(--text3);font-weight:400;text-transform:none">— clic para detalle</span></div>
         </div>
@@ -984,7 +1003,7 @@ main{max-width:1100px;margin:0 auto;padding:1.75rem 1.5rem;}
         <div style="position:relative;width:100%;height:200px;"><canvas id="pieChart"></canvas></div>
         </div>
       </div>
-      <div class="card chart-card" data-chart-key="varBar">
+      <div class="card chart-card">
         <div class="card-title-row">
           <div class="card-title">Evolución mensual (ARS)</div>
         </div>
@@ -994,6 +1013,7 @@ main{max-width:1100px;margin:0 auto;padding:1.75rem 1.5rem;}
       </div>
     </div>
     </div>
+    </div></div></div>
     </div><!-- end bsub-home -->
     <div class="budget-subpanel" id="bsub-fijos">
       <div class="card">
@@ -1282,6 +1302,7 @@ main{max-width:1100px;margin:0 auto;padding:1.75rem 1.5rem;}
           <input type="text" class="form-input" id="exCatInput" placeholder="Empezá a escribir..." autocomplete="off">
           <div class="combobox-list" id="exCatList"></div>
         </div>
+        <div class="ex-hogar-hint" id="exHogarHint" style="display:none;">Hogar es para lo chico: limpieza, deco, llaves, bazar. Muebles y compras grandes van a Extraordinary · Hogar.</div>
       </div>
       <div class="form-row" id="exScopeRow">
         <label class="form-label">¿Para quién?</label>
@@ -2867,6 +2888,27 @@ function scopedVarData(k){return monthVarData(k).filter(inBudgetScope);}
 function monthExtraData(k){return varRows.filter(r=>mk(r.date)===k&&r.cat==='Extraordinary');}
 function groupByCat(rows){const m={};rows.forEach(r=>{m[r.cat]=(m[r.cat]||0)+r.amt;});return m;}
 
+// ── Budget: período Semana (lunes a domingo, presupuesto mensual repartido por día) | Mes (vs lo que corresponde a la fecha) ──
+let bPeriod='week',bWeekOff=0;
+function bpMonday(off){const t=new Date();t.setHours(0,0,0,0);const m=new Date(t);m.setDate(t.getDate()-((t.getDay()+6)%7)+7*(off||0));return m;}
+function bpDM(d){return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');}
+function bpBudgetsFor(k){ // presupuestos mensuales de cualquier mes sin pisar los del mes visto
+  if(k===months[curIdx])return Object.assign({},budgets);
+  const saved=Object.assign({},budgets);
+  recomputeBudgetsFor(k,CATEGORIES);
+  const out=Object.assign({},budgets);
+  Object.keys(budgets).forEach(c=>delete budgets[c]);Object.assign(budgets,saved);
+  return out;
+}
+function bpWeekInfo(off){
+  const mon=bpMonday(off),days=[];
+  for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);days.push(d);}
+  const end=new Date(mon);end.setDate(mon.getDate()+7);
+  const per={};days.forEach(d=>{const kk=mk(d);per[kk]=(per[kk]||0)+1;});
+  const bud={};
+  Object.entries(per).forEach(([kk,n])=>{const[y,m]=kk.split('-').map(Number);const dim=new Date(y,m,0).getDate();const b=bpBudgetsFor(kk);Object.keys(b).forEach(c=>{bud[c]=(bud[c]||0)+(b[c]||0)*n/dim;});});
+  return {mon,sun:days[6],end,bud};
+}
 function renderBudget(k){
   const rows=scopedVarData(k);
   const lblEl=document.getElementById('mTotalLabel');if(lblEl)lblEl.textContent=(budgetScope==='casa'?'🏠 Casa · total (ARS)':'👤 Personal · total (ARS)');
@@ -2930,7 +2972,7 @@ function renderBudget(k){
   charts.pie=new Chart(document.getElementById('pieChart'),{
     type:'doughnut',data:{labels:lbls,datasets:[{data,backgroundColor:colors,borderWidth:3,borderColor:'#fff'}]},
     options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>'  '+fmtARS(ctx.raw)}}},
-      onClick:(e,els)=>{if(els.length)openDetail(lbls[els[0].index]);}}
+      onClick:(e,els)=>{if(els.length){const cm=document.getElementById('chartsModal');if(cm)cm.classList.remove('active');openDetail(lbls[els[0].index]);}}}
   });
 
   const fm=getFilteredMonths();
@@ -2944,21 +2986,28 @@ function renderBudget(k){
   });
 
   // Budgets grid: TODAS las categorías de la solapa (también las que están en cero), para poder mover presupuesto entre ellas
+  const isWeek=bPeriod==='week';
+  const wk=isWeek?bpWeekInfo(bWeekOff):null;
+  const pRows=isWeek?varRows.filter(r=>r.cat!=='Extraordinary'&&r.date>=wk.mon&&r.date<wk.end&&inBudgetScope(r)):rows;
+  const pBud=isWeek?wk.bud:budgets;
+  const pCats=groupByCat(pRows);
+  const pSorted=Object.entries(pCats).sort((a,b)=>b[1]-a[1]);
   const scopeCats=CATEGORIES.filter(c=>c!=='Extraordinary'&&(budgetScope==='casa'?scopeForCat(c)==='casa':scopeForCat(c)!=='casa'));
-  const gridAll=[...new Set([...sorted.map(([c])=>c),...scopeCats])].map(c=>[c,cats[c]||0]).sort((a,b)=>(b[1]-a[1])||a[0].localeCompare(b[0]));
-  // Presupuesto 0 y sin gasto en el mes → la card se oculta (link "ocultas" abajo para recuperarlas)
-  const hiddenCats=gridAll.filter(([cat,spent])=>!(budgets[cat]||0)&&!spent&&budgetEditCat!==cat);
+  const gridAll=[...new Set([...pSorted.map(([c])=>c),...scopeCats])].map(c=>[c,pCats[c]||0]).sort((a,b)=>(b[1]-a[1])||a[0].localeCompare(b[0]));
+  // Presupuesto 0 y sin gasto en el período → la card se oculta (link "ocultas" abajo para recuperarlas)
+  const hiddenCats=gridAll.filter(([cat,spent])=>!(budgets[cat]||0)&&!(pBud[cat]||0)&&!spent&&budgetEditCat!==cat);
   const gridCats=budgetShowHidden?gridAll:gridAll.filter(x=>!hiddenCats.includes(x));
   const hiddenNote=hiddenCats.length?`<div class="budget-hidden-note" onclick="budgetShowHidden=!budgetShowHidden;renderBudget(months[curIdx]);">${budgetShowHidden?'ocultar las que están en cero ▴':hiddenCats.length+(hiddenCats.length===1?' categoría oculta':' categorías ocultas')+' (sin presupuesto ni gasto) ▸'}</div>`:'';
   document.getElementById('budgetsGrid').innerHTML=gridCats.map(([cat,spent])=>{
-    const bud=budgets[cat]||0;
+    const bud=Math.round(pBud[cat]||0);
     const escCat=cat.replace(/'/g,"\\'");
     // Modo edición inline de esta carta
     if(budgetEditCat===cat){
       return `<div class="budget-item editing" onclick="event.stopPropagation()">
         <div class="budget-header"><span class="budget-cat"><span class="budget-icon">${catIcon(cat)}</span><span class="budget-cat-name">${cat}</span></span></div>
-        <div class="budget-edit-row"><input type="number" id="budgetEditInput" value="${bud}" min="0" step="1000" placeholder="0" onclick="event.stopPropagation()" onkeydown="if(event.key==='Enter')saveSingleBudget('${escCat}');if(event.key==='Escape')cancelBudgetEdit();"><button class="budget-edit-save" title="Guardar límite" onclick="saveSingleBudget('${escCat}')">✓</button><button class="budget-edit-cancel" title="Cancelar" onclick="cancelBudgetEdit()">✕</button></div>
+        <div class="budget-edit-row"><input type="number" id="budgetEditInput" value="${budgets[cat]||0}" min="0" step="1000" placeholder="0" onclick="event.stopPropagation()" onkeydown="if(event.key==='Enter')saveSingleBudget('${escCat}');if(event.key==='Escape')cancelBudgetEdit();"><button class="budget-edit-save" title="Guardar límite" onclick="saveSingleBudget('${escCat}')">✓</button><button class="budget-edit-cancel" title="Cancelar" onclick="cancelBudgetEdit()">✕</button></div>
         <div class="budget-amounts"><span>gastado ${fmtARS(spent)}</span></div>
+        <div class="budget-mon-note">presupuesto mensual</div>
       </div>`;
     }
     const rawPct=bud>0?spent/bud*100:0;
@@ -2976,35 +3025,66 @@ function renderBudget(k){
   }).join('')+hiddenNote;
   if(budgetEditCat){const _i=document.getElementById('budgetEditInput');if(_i){_i.focus();_i.select();}}
 
-  // ── Resumen: gasto variable total vs presupuesto total + ritmo del mes ──
+  // ── Resumen del período: Semana (vs presupuesto semanal, marca = a hoy) | Mes (vs lo que corresponde a la fecha, no vs el tope) ──
   const sumCard=document.getElementById('budgetSummaryCard');
   if(sumCard){
-    const allCats=new Set([...sorted.map(([c])=>c),...Object.keys(budgets).filter(c=>budgetScope==='casa'?scopeForCat(c)==='casa':scopeForCat(c)!=='casa')]);
-    allCats.delete('Extraordinary'); // extraordinarios corren en paralelo, no tocan la meta variable
-    let spentTot=0,budTot=0;
-    sorted.forEach(([,v])=>spentTot+=v);
-    allCats.forEach(c=>{budTot+=budgets[c]||0;});
-    const spentPct=budTot>0?spentTot/budTot*100:0;
-    const[yy,mm]=k.split('-').map(Number);
-    const today=new Date();
-    const curYM=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0');
-    const dim=new Date(yy,mm,0).getDate();
-    // Sin proyección por ritmo: la tarjeta entra una vez por semana (export del domingo), así que el ritmo diario no dice nada.
-    // Solo: cuánto va, cuál es el tope, cuánto queda. Color por % usado: <70 verde · 70–100 naranja · >100 rojo (igual que las categorías).
     const g=id=>document.getElementById(id);
-    const isCur=k===curYM;
+    const inScopeCat=c=>c!=='Extraordinary'&&(budgetScope==='casa'?scopeForCat(c)==='casa':scopeForCat(c)!=='casa');
+    const allCats=new Set([...pSorted.map(([c])=>c),...Object.keys(pBud).filter(inScopeCat)]);
+    allCats.delete('Extraordinary');
+    let spentTot=0,budTot=0;
+    pSorted.forEach(([,v])=>spentTot+=v);
+    allCats.forEach(c=>{budTot+=pBud[c]||0;});
+    const today=new Date();today.setHours(0,0,0,0);
+    let frac,label,range;
+    if(isWeek){
+      const el=Math.max(0,Math.min(7,Math.floor((today-wk.mon)/86400000)+1));
+      frac=el/7;
+      label=bWeekOff===0?'Esta semana':(bWeekOff===-1?'Semana pasada':'Semana');
+      range='Lun '+bpDM(wk.mon)+' al dom '+bpDM(wk.sun);
+    }else{
+      const[yy,mm]=k.split('-').map(Number);const dim=new Date(yy,mm,0).getDate();const curK=mk(today);
+      const el=k===curK?today.getDate():(k<curK?dim:0);
+      frac=el/dim;
+      label=k===curK?'En lo que va del mes':(k<curK?'Mes cerrado':'Mes');
+      range=mnName(k)+(k===curK?' · día '+el+' de '+dim:'');
+    }
+    const closed=frac>=1;
+    const expected=budTot*frac;
+    const ratio=expected>0?spentTot/expected:(spentTot>0?9:0);
     let col,cls,verdict;
-    if(spentPct>100){col=C_NEG;cls='no';verdict='Excedido';}
-    else if(spentPct>=70){col=C_WARN;cls='mid';verdict=isCur?'Cerca del tope':'Justo';}
-    else{col=C_POS;cls='ok';verdict=isCur?'Con margen':'Dentro del tope';}
-    g('bsumLabel').textContent=isCur?'Llevás gastado':(k<curYM?'Gastaste':'Gasto');
+    if(ratio>1.15){col=C_NEG;cls='no';verdict=closed?'Te pasaste':'Te estás pasando';}
+    else if(ratio>1){col=C_WARN;cls='mid';verdict='Justo';}
+    else{col=C_POS;cls='ok';verdict=closed?'Dentro del presupuesto':'Vas bien';}
+    const tb=document.getElementById('bpToggle');if(tb)tb.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.p===bPeriod));
+    const nav=g('bpRange').parentElement;nav.classList.toggle('month',!isWeek);
+    g('bpRange').textContent=range;
+    g('bpNext').disabled=bWeekOff>=0;
+    g('bsumLabel').textContent=label;
     g('bsumProj').textContent=fmtARS(Math.round(spentTot));g('bsumProj').style.color=col;
-    g('bsumBudget').textContent=fmtARS(budTot);
-    const margin=budTot-spentTot;
-    g('bsumSub').innerHTML=margin>=0?(isCur?'Te quedan <b>':'Quedaron <b>')+fmtARS(Math.round(margin))+'</b>'+(isCur?' hasta el tope del mes':' sin gastar'):'Te pasaste <b>'+fmtARS(Math.round(-margin))+'</b> del tope';
     const pill=g('bsumPill');pill.className='bsum-pill '+cls;g('bsumVerdict').textContent=verdict;
-    const fill=g('bsumFill');fill.style.width=Math.min(100,spentPct)+'%';fill.style.background=col;
-    g('bsumPct').textContent=Math.round(spentPct)+'%';
+    const fill=g('bsumFill'),mark=g('bsumMark');
+    if(isWeek){
+      g('bsumOf').textContent='de';
+      g('bsumBudget').textContent=fmtARS(Math.round(budTot));
+      const left=budTot-spentTot;
+      g('bsumSub').innerHTML=(left>=0?'Te quedan <b>'+fmtARS(Math.round(left))+'</b>'+(closed?' sin gastar':' para la semana'):'Te pasaste <b>'+fmtARS(Math.round(-left))+'</b> de la semana')+(!closed&&frac>0?' · a hoy corresponden '+fmtARS(Math.round(expected)):'');
+      const pct=budTot>0?spentTot/budTot*100:0;
+      fill.style.width=Math.min(100,pct)+'%';
+      mark.style.display=closed||frac<=0?'none':'block';mark.style.left=(frac*100)+'%';
+      g('bsumFootL').innerHTML='<b>'+Math.round(pct)+'%</b> de la semana usado';
+      g('bsumFootR').textContent=closed?'presupuesto semanal':'marca = a hoy';
+    }else{
+      g('bsumOf').textContent='de';
+      g('bsumBudget').textContent=fmtARS(Math.round(closed?budTot:expected))+(closed?'':' a hoy');
+      const d=expected-spentTot;
+      g('bsumSub').innerHTML=(frac<=0?'Mes que todavía no empezó':(d>=0?'Vas <b>'+fmtARS(Math.round(d))+'</b> por debajo':'Vas <b>'+fmtARS(Math.round(-d))+'</b> por encima')+(closed?' del presupuesto':' de lo que corresponde a la fecha'))+' · presupuesto del mes '+fmtARS(Math.round(budTot));
+      const pct=expected>0?spentTot/expected*100:0;
+      fill.style.width=Math.min(100,pct)+'%';mark.style.display='none';
+      g('bsumFootL').innerHTML='<b>'+Math.round(pct)+'%</b> de lo que corresponde '+(closed?'al mes':'a hoy');
+      g('bsumFootR').textContent='100% = '+(closed?'presupuesto del mes':'proporcional a la fecha');
+    }
+    fill.style.background=col;
   }
 
   // Pozo anual de extraordinarios (en paralelo, no toca la meta variable)
@@ -3034,7 +3114,9 @@ function renderBudget(k){
   }
 
   renderEditor(gridCats.map(([c])=>c));
-  renderMonthExpensesList(k);
+  if(isWeek)renderMonthExpensesList(k,varRows.filter(r=>r.date>=wk.mon&&r.date<wk.end&&inBudgetScope(r)),'semana del '+bpDM(wk.mon)+' al '+bpDM(wk.sun));
+  else renderMonthExpensesList(k);
+  const ct=document.getElementById('chartsModalTitle');if(ct)ct.textContent='Gráficos · '+(budgetScope==='casa'?'Family Economy':'Personal')+' · '+mnName(k);
   renderFamExtras(k);
 }
 // ── Family Economy: cards (solo en la solapa Casa), con toggle ARS/USD ──
@@ -3083,6 +3165,24 @@ function renderFamExtras(k){
     const fc=document.getElementById('fcFixedCard');if(fc)fc.onclick=()=>{fl.style.display=fl.style.display==='none'?'block':'none';};
   }
 }
+(function(){
+  const rr=()=>{if(months&&months.length)renderBudget(months[curIdx]);};
+  const t=document.getElementById('bpToggle');
+  if(t)t.addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;bPeriod=b.dataset.p;bWeekOff=0;rr();});
+  const p=document.getElementById('bpPrev'),n=document.getElementById('bpNext');
+  if(p)p.onclick=()=>{bWeekOff--;rr();};
+  if(n)n.onclick=()=>{if(bWeekOff<0){bWeekOff++;rr();}};
+  const cm=document.getElementById('chartsModal'),ob=document.getElementById('chartsOpenBtn'),cb=document.getElementById('chartsModalClose');
+  if(ob&&cm)ob.onclick=()=>{cm.classList.add('active');setTimeout(()=>{['pie','varBar'].forEach(key=>{try{charts[key]&&charts[key].resize();}catch(_){}});},30);};
+  if(cb&&cm)cb.onclick=()=>cm.classList.remove('active');
+  if(cm)cm.addEventListener('click',e=>{if(e.target===cm)cm.classList.remove('active');});
+  // Aviso de Hogar en el alta de gasto: lo chico va a Hogar, los muebles a Extraordinary
+  const hh=document.getElementById('exHogarHint'),ci=document.getElementById('exCatInput'),cl=document.getElementById('exCatList');
+  const upd=()=>{if(hh&&ci)hh.style.display=ci.value.trim().toLowerCase()==='hogar'?'block':'none';};
+  if(ci){ci.addEventListener('input',upd);ci.addEventListener('change',upd);ci.addEventListener('blur',()=>setTimeout(upd,200));}
+  if(cl)cl.addEventListener('mousedown',()=>setTimeout(upd,0));
+  window.exHogarHintUpdate=upd;
+})();
 (function(){const t=document.getElementById('famCurToggle');if(t)t.addEventListener('click',e=>{const b=e.target.closest('.ex-scope-btn');if(!b)return;famCur=b.dataset.cur;if(months&&months.length)renderBudget(months[curIdx]);});})();
 
 // ── BUDGET · TODO: el mes entero sin filtro de ámbito ─────────
@@ -3126,14 +3226,15 @@ function renderBudgetTodo(k){
   });
   list.innerHTML=html;
 }
-function renderMonthExpensesList(k){
-  const all=varRows.filter(r=>mk(r.date)===k&&inBudgetScope(r)).sort((a,b)=>b.date-a.date);
+function renderMonthExpensesList(k,rowsArg,labelArg){
+  const all=(rowsArg||varRows.filter(r=>mk(r.date)===k&&inBudgetScope(r))).slice().sort((a,b)=>b.date-a.date);
   const lblEl=document.getElementById('monthExpensesLabel');
   const listEl=document.getElementById('monthExpensesList');
   if(!lblEl||!listEl)return;
-  lblEl.textContent=mnName(k)+' ('+all.length+')';
+  const tEl=document.getElementById('monthExpensesTitle');if(tEl)tEl.textContent=rowsArg?'Gastos de la semana':'Gastos del mes';
+  lblEl.textContent=(labelArg||mnName(k))+' ('+all.length+')';
   if(!all.length){
-    listEl.innerHTML='<div style="padding:1rem;text-align:center;color:var(--text3);font-size:13px;">Sin gastos este mes</div>';
+    listEl.innerHTML='<div style="padding:1rem;text-align:center;color:var(--text3);font-size:13px;">'+(rowsArg?'Sin gastos esta semana':'Sin gastos este mes')+'</div>';
     return;
   }
   const header=`<div class="month-exp-row month-exp-head"><div>Fecha</div><div>Ítem</div><div style="text-align:right;">Monto</div><div>Categoría</div><div></div></div>`;
@@ -3313,7 +3414,7 @@ function renderDeptoExpenses(k){
       html+='<tr><td>'+esc(name)+'</td>';
       mKeys.forEach(mk=>{
         const r=getRow(name,mk);
-        if(!r){html+='<td class="fixed-3m-empty"><span class="fixed-3m-amt" style="color:var(--text3);">—</span></td>';return;}
+        if(!r||(!(parseFloat(r.amount)||0)&&!r.paid_date)){const t0=new Date();t0.setHours(0,0,0,0);html+=fixedEstCell(name,mk,DEPTO_ASSET,t0);return;}
         const amount=parseFloat(r.amount)||0,isPaid=!!r.paid_date;
         html+='<td class="'+(isPaid?'fixed-3m-paid':'fixed-3m-unpaid')+'"><span class="fixed-3m-amt">'+fmtA(amount,r.currency)+'</span><span class="fixed-3m-status '+(isPaid?'paid':'unpaid')+'">'+(isPaid?'Pagado':'Pendiente')+'</span></td>';
       });
@@ -3396,108 +3497,95 @@ function getFixed3MonthKeys(k){
   }
   return keys;
 }
+// Vencimiento estimado de un fijo sin factura: el día del último vencimiento (o pago) de los 3 meses previos
+function fixedEstDue(name,k,asset){
+  const[y,m]=k.split('-').map(Number);const dim=new Date(y,m,0).getDate();
+  for(let n=1;n<=3;n++){
+    const pk=homePrevKey(k,n);
+    const r=(fixedRows||[]).find(x=>String(x.month_year).slice(0,7)===pk&&x.item_name===name&&(asset?x.asset_name===asset:!x.asset_name));
+    if(!r||!(parseFloat(r.amount)||0))continue;
+    const d=r.due_date||r.paid_date;if(!d)continue;
+    return new Date(y,m-1,Math.min(parseInt(String(d).slice(8,10),10),dim));
+  }
+  return null;
+}
+function fixedEstLabel(name,k,asset,today){
+  const e=fixedEstDue(name,k,asset);if(!e)return '';
+  const dm=bpDM(e);
+  return e<today?'<span class="fixed-3m-status est late">¿Venció ~'+dm+'?</span>':'<span class="fixed-3m-status est">Vencería ~'+dm+'</span>';
+}
+function fixedEstCell(name,k,asset,today){
+  return '<td class="fixed-3m-empty"><span class="fixed-3m-amt" style="color:var(--text3);">—</span>'+fixedEstLabel(name,k,asset,today)+'</td>';
+}
+// Vista de 3 meses agrupada (desplegables). Los datos no cambian: Seguro/Patente/Megatlon siguen siendo fijos "Mío" en los cálculos.
+const FIXED_VIEW_GROUPS=[
+  {key:'family',title:'🏠 Fijos Family',items:['Expensas Diaz Velez','Gas','Internet Casa','Alarma Verisure','Movistar','Swiss Medical'],subs:[]},
+  {key:'ent',title:'🎬 Entretenimiento',items:[],subs:['Amazon Prime','HBO','Netflix','Tabs','Youtube Premium','Spotify','Meli+','Pedidos Ya+']},
+  {key:'ai',title:'🤖 AI y nube',items:[],subs:['Chat GPT Plus','Claude','Wispr Flow','Google One','iCloud','Perplexity']},
+  {key:'auto',title:'⚙️ Automáticos',items:['Seguro','Patente','Megatlon'],subs:['Monotributo']}
+];
+let fixedGrpOpen={family:true};
 function renderFixed3Month(k){
   const mNames=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
   const mKeys=getFixed3MonthKeys(k);
   const today=new Date();today.setHours(0,0,0,0);
-  const getRow=(name,iso)=>fixedRows.find(r=>r.month_year===iso&&r.item_name===name);
-  const fmtShort=(key)=>{const[y,m]=key.split('-');return mNames[+m-1]+' '+y.slice(2);};
-  const fmtAmt=(a)=>a?'ARS '+Math.round(a).toLocaleString('es-AR'):'—';
-  // Header
-  let html='<thead><tr><th>Ítem</th>';
-  mKeys.forEach(mk=>html+='<th>'+fmtShort(mk)+'</th>');
-  html+='</tr></thead><tbody>';
-  // Totals per month
-  const totals=[0,0,0];
-  FIXED_ITEMS.forEach(item=>{
-    html+='<tr>';
-    html+='<td>'+item+'</td>';
-    mKeys.forEach((mk,mi)=>{
-      const iso=mk.split('-')[0]+'-'+mk.split('-')[1]+'-01';
-      const row=getRow(item,iso);
-      const amount=row?parseFloat(row.amount)||0:0;
-      const paidDate=row?row.paid_date||'':'';
-      const dueDate=row?row.due_date||'':'';
-      const isPaid=!!paidDate;
-      totals[mi]+=amount;
-      // Megatlon special handling
-      const isMegatlon=item==='Megatlon';
-      if(isMegatlon){
-        const cls=amount>0?'fixed-3m-paid':'fixed-3m-empty';
-        html+='<td class="'+cls+'">';
-        html+='<span class="fixed-3m-amt">'+fmtAmt(amount)+'</span>';
-        html+='<span class="fixed-3m-status annual">Pago Anual</span>';
-        html+='</td>';
-      }else if(amount===0&&!row){
-        html+='<td class="fixed-3m-empty"><span class="fixed-3m-amt" style="color:var(--text3);">—</span></td>';
-      }else if(isPaid){
-        const p=(paidDate||'').split('-');
-        const lbl=p.length===3?'Pagado · '+p[2]+'/'+p[1]:'Pagado';
-        html+='<td class="fixed-3m-paid">';
-        html+='<span class="fixed-3m-amt">'+fmtAmt(amount)+'</span>';
-        html+='<span class="fixed-3m-status paid">'+lbl+'</span>';
-        html+='</td>';
-      }else{
-        // Sin pagar: mostramos la FECHA DE VENCIMIENTO (el estado ya lo dice el color)
-        const u=dueUrgency(dueDate,today);
-        html+='<td style="background:'+u.bg+';">';
-        html+='<span class="fixed-3m-amt">'+fmtAmt(amount)+'</span>';
-        html+='<span class="fixed-3m-status" style="color:'+u.color+';font-weight:600;">'+u.label+'</span>';
-        html+='</td>';
-      }
+  const getRow=(name,iso)=>fixedRows.find(r=>r.month_year===iso&&r.item_name===name&&!r.asset_name);
+  const fmtShort=key=>{const[y,m]=key.split('-');return mNames[+m-1]+' '+y.slice(2);};
+  const fmtAmt=a=>a?'ARS '+Math.round(a).toLocaleString('es-AR'):'—';
+  const isoOf=mk=>mk+'-01';
+  const lastFxRow=fixedRows.find(r=>r.ars_per_usd>0);const fallbackFx=lastFxRow?parseFloat(lastFxRow.ars_per_usd):1400;
+  // Celda de un fijo (monto en ARS): pagado · por vencer · sin factura (vencimiento estimado)
+  const fixedCell=(item,mk)=>{
+    const row=getRow(item,isoOf(mk));
+    const amount=row?(parseFloat(row.amount_ars)||parseFloat(row.amount)||0):0;
+    const paid=row?row.paid_date||'':'',due=row?row.due_date||'':'';
+    if(!row||(!amount&&!paid))return{html:fixedEstCell(item,mk,null,today),ars:0};
+    if(paid){const p=paid.split('-');return{html:'<td class="fixed-3m-paid"><span class="fixed-3m-amt">'+fmtAmt(amount)+'</span><span class="fixed-3m-status paid">'+(p.length===3?'Pagado · '+p[2]+'/'+p[1]:'Pagado')+'</span></td>',ars:amount};}
+    if(!due){const est=fixedEstLabel(item,mk,null,today);return{html:'<td style="background:var(--surface2);"><span class="fixed-3m-amt">'+fmtAmt(amount)+'</span>'+(est||'<span class="fixed-3m-status" style="color:var(--text3);">Sin fecha</span>')+'</td>',ars:amount};}
+    const u=dueUrgency(due,today);
+    return{html:'<td style="background:'+u.bg+';"><span class="fixed-3m-amt">'+fmtAmt(amount)+'</span><span class="fixed-3m-status" style="color:'+u.color+';font-weight:600;">'+u.label+'</span></td>',ars:amount};
+  };
+  // Celda de una suscripción (monto del mes o el default del registro)
+  const subCell=(name,mk)=>{
+    const sub=getActiveSubscriptions(mk).find(s=>s.name===name);
+    if(!sub)return{html:'<td class="fixed-3m-empty"><span class="fixed-3m-amt" style="color:var(--text3);">—</span></td>',ars:0};
+    const row=getRow(name,isoOf(mk));
+    const amt=row?parseFloat(row.amount)||0:(parseFloat(sub.default_amount)||0);
+    const cur=row?row.currency||sub.currency:sub.currency;
+    const fx=row&&parseFloat(row.ars_per_usd)>0?parseFloat(row.ars_per_usd):fallbackFx;
+    const ars=cur==='USD'?amt*fx:amt;
+    const fmtV=cur==='USD'?'USD '+Number(amt).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):fmtAmt(amt);
+    return{html:'<td style="text-align:center;"><span class="fixed-3m-amt">'+fmtV+'</span><span class="fixed-3m-status" style="color:var(--text3);">Auto</span></td>',ars};
+  };
+  // Suscripciones activas en la ventana que no están en ningún grupo → "Otras"
+  const known=new Set(FIXED_VIEW_GROUPS.flatMap(g=>g.subs.map(x=>x.toLowerCase())));
+  const winSubs=[...new Set(mKeys.flatMap(mk=>getActiveSubscriptions(mk).map(s=>s.name)))];
+  const groups=FIXED_VIEW_GROUPS.map(g=>({...g,subs:g.subs.map(n=>winSubs.find(w=>w.toLowerCase()===n.toLowerCase())).filter(Boolean)}));
+  const others=winSubs.filter(n=>!known.has(n.toLowerCase()));
+  if(others.length)groups.push({key:'otras',title:'📦 Otras suscripciones',items:[],subs:others});
+  let html='<thead><tr><th>Ítem</th>'+mKeys.map(mk=>'<th>'+fmtShort(mk)+'</th>').join('')+'</tr></thead><tbody>';
+  const grand=[0,0,0];
+  groups.forEach(g=>{
+    const lines=[...g.items.map(n=>({n,cell:mk=>fixedCell(n,mk)})),...g.subs.map(n=>({n,cell:mk=>subCell(n,mk)}))];
+    if(!lines.length)return;
+    const tot=[0,0,0];let body='';
+    const open=!!fixedGrpOpen[g.key];
+    lines.forEach(l=>{
+      body+='<tr class="sub-item grp-'+g.key+(open?' visible':'')+'" data-sub="true"><td>'+l.n+'</td>';
+      mKeys.forEach((mk,mi)=>{const c=l.cell(mk);tot[mi]+=c.ars;body+=c.html;});
+      body+='</tr>';
     });
-    html+='</tr>';
+    tot.forEach((v,i)=>grand[i]+=v);
+    html+='<tr class="sub-toggle fixed-grp-head" data-grp="'+g.key+'"><td>'+(open?'▼ ':'▶ ')+g.title+'</td>'+tot.map(v=>'<td style="text-align:center;"><span class="fixed-3m-amt">'+fmtAmt(v)+'</span></td>').join('')+'</tr>'+body;
   });
-  // Subscriptions
-  const subTotals=[0,0,0];
-  const allSubNames=new Set();
-  mKeys.forEach((mk,mi)=>{
-    const subs=getActiveSubscriptions(mk);
-    subs.forEach(sub=>{
-      allSubNames.add(sub.name);
-      const iso=mk.split('-')[0]+'-'+mk.split('-')[1]+'-01';
-      const row=getRow(sub.name,iso);
-      const defAmt=parseFloat(sub.default_amount)||0;
-      const amt=row?parseFloat(row.amount)||0:defAmt;
-      const cur=row?row.currency||sub.currency:sub.currency;
-      if(cur==='USD'){const lastFx=fixedRows.find(r=>r.ars_per_usd>0);const fx=lastFx?parseFloat(lastFx.ars_per_usd):1400;subTotals[mi]+=amt*fx;}
-      else subTotals[mi]+=amt;
-    });
-  });
-  html+='<tr class="sub-toggle" id="subs3mToggleRow"><td>▶ Suscripciones</td>';
-  mKeys.forEach((mk,mi)=>html+='<td style="text-align:center;"><span class="fixed-3m-amt">'+fmtAmt(subTotals[mi])+'</span></td>');
-  html+='</tr>';
-  // Individual subs (union across 3 months)
-  const subNamesArr=[...allSubNames];
-  subNamesArr.forEach(subName=>{
-    html+='<tr class="sub-item" data-sub="true"><td>'+subName+'</td>';
-    mKeys.forEach((mk,mi)=>{
-      const subs=getActiveSubscriptions(mk);
-      const sub=subs.find(s=>s.name===subName);
-      if(!sub){html+='<td class="fixed-3m-empty"><span class="fixed-3m-amt" style="color:var(--text3);">—</span></td>';return;}
-      const iso=mk.split('-')[0]+'-'+mk.split('-')[1]+'-01';
-      const row=getRow(subName,iso);
-      const defAmt=parseFloat(sub.default_amount)||0;
-      const amt=row?parseFloat(row.amount)||0:defAmt;
-      const cur=row?row.currency||sub.currency:sub.currency;
-      const fmtV=cur==='USD'?'USD '+Number(amt).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):fmtAmt(amt);
-      html+='<td style="text-align:center;"><span class="fixed-3m-amt">'+fmtV+'</span><span class="fixed-3m-status" style="color:var(--text3);">Auto</span></td>';
-    });
-    html+='</tr>';
-  });
-  // Total row
-  html+='<tr class="fixed-total-row"><td>TOTAL</td>';
-  mKeys.forEach((mk,mi)=>html+='<td style="text-align:center;"><span class="fixed-3m-amt">'+fmtAmt(totals[mi]+subTotals[mi])+'</span></td>');
-  html+='</tr>';
-  html+='</tbody>';
-  document.getElementById('fixed3MonthTable').innerHTML=html;
-  // Toggle subs
-  const toggleRow=document.getElementById('subs3mToggleRow');
-  if(toggleRow){toggleRow.onclick=function(){
-    const open=this.querySelector('td').textContent.startsWith('▼');
-    this.querySelector('td').textContent=(open?'▶':'▼')+' Suscripciones';
-    document.querySelectorAll('#fixed3MonthTable tr.sub-item').forEach(tr=>tr.classList.toggle('visible',!open));
-  };}
+  html+='<tr class="fixed-total-row"><td>TOTAL</td>'+grand.map(v=>'<td style="text-align:center;"><span class="fixed-3m-amt">'+fmtAmt(v)+'</span></td>').join('')+'</tr></tbody>';
+  const tbl=document.getElementById('fixed3MonthTable');
+  tbl.innerHTML=html;
+  tbl.querySelectorAll('tr.fixed-grp-head').forEach(tr=>{tr.onclick=()=>{
+    const key=tr.dataset.grp;fixedGrpOpen[key]=!fixedGrpOpen[key];const open=fixedGrpOpen[key];
+    const td=tr.querySelector('td');td.textContent=(open?'▼ ':'▶ ')+td.textContent.replace(/^[▶▼]\s*/,'');
+    tbl.querySelectorAll('tr.grp-'+key).forEach(x=>x.classList.toggle('visible',open));
+  };});
 }
 function renderFixed(k){
   const[y,m]=k.split('-');
@@ -5067,6 +5155,7 @@ function exOpenModal(row){
     exNameEl.value=row.name||'';
     exCatInput.value=row.cat||'';
     exCatSelected=row.cat||'';
+    if(window.exHogarHintUpdate)window.exHogarHintUpdate();
     exAmountEl.value=row.amt;
     const d=row.date;
     exDateEl.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -5086,6 +5175,7 @@ function exOpenModal(row){
     exNameEl.value='';
     exCatInput.value='';
     exCatSelected='';
+    if(window.exHogarHintUpdate)window.exHogarHintUpdate();
     exAmountEl.value='';
     const today=new Date();
     exDateEl.value=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
