@@ -1476,8 +1476,10 @@ let fixedRows=[];
 const SUPABASE_URL='https://afbhhtrbodflxvrjfwyf.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_-kOChgUMkLSQmpJQ8WJ1VA_IR5RfylD';
 const CUTOFF_DATE='2026-05-01'; // desde esta fecha (inclusive) los gastos viven en Supabase
-const CATEGORIES=['Planes Amigos','Uber/Taxis','Planes Maria','Salud','Comidas','Café','Delivery','Estética','Actividad Física','Auto','Supermercados','Hogar','Planes Familia','Otros','Ropa','Suplementos','Eventos','Mascotas','Extraordinary'];
-const CAT_ICONS={'Supermercados':'🛒','Suplementos':'💊','Planes Familia':'👨‍👩‍👧','Planes Maria':'💑','Comidas':'🍽️','Auto':'🚗','Café':'☕','Planes Amigos':'🍻','Actividad Física':'🏋️','Estética':'💅','Salud':'🩺','Delivery':'🛵','Uber/Taxis':'🚕','Hogar':'🏠','Eventos':'🎉','Mascotas':'🐾','Ropa':'👕','Otros':'🎲','Extraordinary':'✨'};
+// Café y Comidas se unificaron en dic-2026: el histórico (Sheets) se normaliza al leer
+const normCat=c=>(c==='Café'||c==='Comidas')?'Café y comidas':c;
+const CATEGORIES=['Planes Amigos','Uber/Taxis','Planes Maria','Salud','Café y comidas','Delivery','Estética','Actividad Física','Auto','Supermercados','Hogar','Planes Familia','Otros','Ropa','Suplementos','Eventos','Mascotas','Extraordinary'];
+const CAT_ICONS={'Café y comidas':'☕','Supermercados':'🛒','Suplementos':'💊','Planes Familia':'👨‍👩‍👧','Planes Maria':'💑','Comidas':'🍽️','Auto':'🚗','Café':'☕','Planes Amigos':'🍻','Actividad Física':'🏋️','Estética':'💅','Salud':'🩺','Delivery':'🛵','Uber/Taxis':'🚕','Hogar':'🏠','Eventos':'🎉','Mascotas':'🐾','Ropa':'👕','Otros':'🎲','Extraordinary':'✨'};
 const catIcon=c=>CAT_ICONS[c]||'🎲';
 // ── Casa / Mío: para quién fue cada gasto (default por categoría; se guarda por gasto) ──
 const SCOPE_CASA_CATS=['Supermercados','Hogar','Mascotas','Planes Maria','Delivery','Auto']; // Auto (nafta, lavado) es Casa desde sep-2026; Seguro/Patente siguen en FIXED_MIO_ITEMS
@@ -1579,7 +1581,7 @@ async function fetchSupabaseExpenses(){
   if(error)throw new Error('Supabase: '+error.message);
   return(data||[]).map(r=>{
     const[y,m,d]=(r.date||'').split('-').map(Number);
-    return{id:r.id,date:new Date(y,m-1,d),name:(r.name||'').trim(),amt:parseFloat(r.amount)||0,amtUsd:parseFloat(r.amount_usd)||0,fx:parseFloat(r.ars_per_usd)||0,cat:(r.category||'').trim(),sub:(r.subcategory||'').trim(),cur:(r.currency||'USD'),scope:r.scope||(r.category==='Extraordinary'?null:scopeForCat((r.category||'').trim())),payer:r.payer||'mariano'};
+    return{id:r.id,date:new Date(y,m-1,d),name:(r.name||'').trim(),amt:parseFloat(r.amount)||0,amtUsd:parseFloat(r.amount_usd)||0,fx:parseFloat(r.ars_per_usd)||0,cat:normCat((r.category||'').trim()),sub:(r.subcategory||'').trim(),cur:(r.currency||'USD'),scope:r.scope||(r.category==='Extraordinary'?null:scopeForCat((r.category||'').trim())),payer:r.payer||'mariano'};
   }).filter(r=>r.date&&!isNaN(r.date.getTime()));
 }
 async function fetchSupabaseNetWorth(){
@@ -1714,7 +1716,7 @@ async function loadData(){
 }
 function processVariables(vals,sbExpenses){
   const rows=vals[0]&&/fecha/i.test(String(vals[0][0]))?vals.slice(1):vals;
-  const sheetRows=rows.map(r=>({date:parseDate(r[0]),name:(r[1]||'').trim(),amt:parseMoney(r[2]),cat:(r[3]||'').trim()}))
+  const sheetRows=rows.map(r=>({date:parseDate(r[0]),name:(r[1]||'').trim(),amt:parseMoney(r[2]),cat:normCat((r[3]||'').trim())}))
     .filter(r=>r.date&&r.cat&&r.amt!==0&&r.date.getFullYear()>=2025).map(r=>Object.assign(r,{scope:scopeForCat(r.cat),payer:'mariano'}));
   // Sheets = histórico hasta cutoff (exclusive). Supabase = desde cutoff (inclusive).
   const cutoff=new Date(CUTOFF_DATE+'T00:00:00');
