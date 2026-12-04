@@ -687,6 +687,8 @@ main{max-width:1100px;margin:0 auto;padding:1.75rem 1.5rem;}
 .fixed-3m-status.est{color:var(--text3);font-style:italic;font-weight:400;}
 .fixed-3m-status.est.late{color:var(--amber);font-weight:500;}
 .fixed-table-3m tr.fixed-grp-head td{background:var(--surface2);}
+.fixed-table-3m tr.fixed-subgrp-head td:first-child{padding-left:22px;font-size:12.5px;}
+.fixed-table-3m tr.sub-item.lvl2 td:first-child{padding-left:44px;}
 .fixed-3m-status.annual{color:var(--primary);font-style:italic;}
 .fixed-table-3m tr.sub-toggle td:first-child{cursor:pointer;color:var(--primary);font-weight:600;}
 .fixed-table-3m tr.sub-item td:first-child{padding-left:28px;font-weight:400;color:var(--text2);font-size:12px;}
@@ -1447,7 +1449,7 @@ let homePins=[];  // home_pins: recordatorios sueltos que viven en la card del m
 const LITTIO_POTS='Littio (Pots)';
 const DEPTO_ASSET='Inmueble - Depto Libertador'; // gastos del Depto: fixed_expenses con asset_name=DEPTO (espejo, no gasto personal)
 const DEPTO_ITEMS=['Expensas','Edenor','Internet','ABL']; // recordatorios fijos del Depto (siempre presentes cada mes)
-let deptoEditMode=false;
+let deptoEditMode=false,deptoGrpOpen=true;
 let mbRows=[]; // monthly_balance manual entries (post-cutoff Sueldo, Comms+Exp, Passive, Alquiler)
 let incomeRows=[]; // income_entries individual income entries (from INCOME_CUTOFF onward)
 let budgetRows=[]; // category_budgets per-month (step-wise lookup)
@@ -2251,7 +2253,7 @@ function mmRender(){
   document.getElementById('mmRows').innerHTML=html;
   const note=document.getElementById('mmNote');
   note.textContent=others.length?('Además hay '+others.length+' compra'+(others.length>1?'s':'')+' de María cargada'+(others.length>1?'s':'')+' una por una (ARS '+Math.round(others.reduce((s,r)=>s+r.amt,0)).toLocaleString('es-AR')+'). No se tocan desde acá.'):'';
-  const upd=()=>{let t=0;MARIA_KINDS.forEach(x=>{let st=0;document.querySelectorAll('#mmRows .mm-in[data-kind="'+x.kind+'"]').forEach(i=>st+=parseFloat(i.value)||0);const e=document.querySelector('#mmRows [data-sub="'+x.kind+'"]');if(e)e.textContent='ARS '+Math.round(st).toLocaleString('es-AR');t+=st;});document.getElementById('mmTotal').textContent='ARS '+Math.round(t).toLocaleString('es-AR');};
+  const upd=()=>{let t=0;MARIA_KINDS.forEach(x=>{let st=0;document.querySelectorAll('#mmRows .mm-in[data-kind="'+x.kind+'"]').forEach(i=>st+=parseFloat(i.value)||0);const e=document.querySelector('#mmRows [data-sub="'+x.kind+'"]');if(e)e.textContent='ARS $'+Math.round(st).toLocaleString('es-AR');t+=st;});document.getElementById('mmTotal').textContent='ARS $'+Math.round(t).toLocaleString('es-AR');};
   document.querySelectorAll('#mmRows .mm-in').forEach(i=>i.oninput=upd);upd();
 }
 function closeMariaModal(){const m=document.getElementById('mariaModal');if(m)m.classList.remove('active');}
@@ -2312,7 +2314,7 @@ function homeMonthName(k){return HOME_MONTHS[Number(k.split('-')[1])-1];}
 function homeDM(d){if(!d)return '';const p=String(d).split('-');return p.length===3?p[2]+'/'+p[1]:d;}
 const homeFmtU=v=>(v<0?'−':'')+'US$ '+Math.round(Math.abs(v)).toLocaleString('es-AR');
 const homeFmtU2=v=>(v<0?'−':'')+'US$ '+Math.abs(Number(v)).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const homeFmtA=v=>'ARS '+Math.round(v).toLocaleString('es-AR');
+const homeFmtA=v=>'ARS $'+Math.round(v).toLocaleString('es-AR');
 const homeEsc=s=>String(s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
 // ── fuentes de datos ──
 function homeIncome(k,cat,sub){return (incomeRows||[]).filter(r=>String(r.date).slice(0,7)===k&&r.category===cat&&(!sub||r.subcategory===sub));}
@@ -3404,28 +3406,36 @@ function renderDeptoExpenses(k){
   const today=new Date();
   const editing=deptoEditMode;
   const editBtn='<button class="fixed-edit-btn" id="deptoEditBtn">'+(editing?'Cerrar':'Editar')+'</button>';
-  let html='<div class="depto-head" style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;"><div><div class="card-title">🏠 Depto Libertador — recordatorio de pagos</div><div class="depto-sub">Vencimientos de la inversión · NO cuentan como gasto personal. La ganancia neta la cargás en la card del Depto.</div></div>'+editBtn+'</div>';
+  const mk3=getFixed3MonthKeys(k);const rng=mNames[+mk3[0].split('-')[1]-1]+' – '+mNames[+mk3[2].split('-')[1]-1]+' '+mk3[2].slice(2,4);
+  let html='<div class="fixed-header-bar"><div class="card-title">Depto Libertador — '+(editing?['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'][+k.split('-')[1]-1]+' '+k.slice(0,4):rng)+'</div>'+editBtn+'</div><div class="depto-sub" style="margin:-4px 0 10px;">Vencimientos de la inversión · no cuentan como gasto personal</div>';
   if(!editing){
     // Vista solo-lectura de 3 meses (anterior / actual / siguiente), igual que Gastos Fijos
     const mKeys=getFixed3MonthKeys(k);
     const fmtShort=key=>{const[y,m]=key.split('-');return mNames[+m-1]+' '+y.slice(2);};
-    const fmtA=(a,cur)=>!a?'—':(cur==='USD'?'USD '+Number(a).toLocaleString('en-US',{maximumFractionDigits:0}):'ARS '+Math.round(a).toLocaleString('es-AR'));
+    const fmtA=(a,cur)=>!a?'—':(cur==='USD'?'USD '+Number(a).toLocaleString('en-US',{maximumFractionDigits:0}):'ARS $'+Math.round(a).toLocaleString('es-AR'));
     const getRow=(name,mk)=>fixedRows.find(r=>r.asset_name===DEPTO_ASSET&&r.month_year===mk+'-01'&&r.item_name===name);
     const extra=[...new Set(fixedRows.filter(r=>r.asset_name===DEPTO_ASSET&&mKeys.includes(String(r.month_year).slice(0,7))&&!DEPTO_ITEMS.includes(r.item_name)).map(r=>r.item_name))];
     const names=DEPTO_ITEMS.concat(extra);
-    html+='<table class="fixed-table fixed-table-3m"><thead><tr><th>Ítem</th>'+mKeys.map(mk=>'<th>'+fmtShort(mk)+'</th>').join('')+'</tr></thead><tbody>';
+    const t0=new Date();t0.setHours(0,0,0,0);
+    const fallbackFx=(fixedRows.find(r=>r.ars_per_usd>0)||{}).ars_per_usd||1400;
+    const fmtAmt=a=>a?'ARS $'+Math.round(a).toLocaleString('es-AR'):'—';
+    const tot=[0,0,0];let body='';
     names.forEach(name=>{
-      html+='<tr><td>'+esc(name)+'</td>';
-      mKeys.forEach(mk=>{
+      body+='<tr class="sub-item visible"><td>'+esc(name)+'</td>';
+      mKeys.forEach((mk,mi)=>{
         const r=getRow(name,mk);
-        if(!r||(!(parseFloat(r.amount)||0)&&!r.paid_date)){const t0=new Date();t0.setHours(0,0,0,0);html+=fixedEstCell(name,mk,DEPTO_ASSET,t0);return;}
-        const amount=parseFloat(r.amount)||0,isPaid=!!r.paid_date;
-        html+='<td class="'+(isPaid?'fixed-3m-paid':'fixed-3m-unpaid')+'"><span class="fixed-3m-amt">'+fmtA(amount,r.currency)+'</span><span class="fixed-3m-status '+(isPaid?'paid':'unpaid')+'">'+(isPaid?'Pagado':'Pendiente')+'</span></td>';
+        const amount=r?(parseFloat(r.amount)||0):0;
+        if(r&&(amount||r.paid_date))tot[mi]+=r.currency==='USD'?(parseFloat(r.amount_ars)||amount*(parseFloat(r.ars_per_usd)||fallbackFx)):amount;
+        body+=fixedStatusCell(r,name,mk,DEPTO_ASSET,t0,fmtA(amount,r?r.currency:'ARS'));
       });
-      html+='</tr>';
+      body+='</tr>';
     });
-    html+='</tbody></table>';
+    const open=deptoGrpOpen;
+    html+='<table class="fixed-table fixed-table-3m"><thead><tr><th>Ítem</th>'+mKeys.map(mk=>'<th>'+fmtShort(mk)+'</th>').join('')+'</tr></thead><tbody>';
+    html+='<tr class="sub-toggle fixed-grp-head" id="deptoGrpHead"><td>'+(open?'▼ ':'▶ ')+'🏠 Depto Libertador</td>'+tot.map(v=>'<td style="text-align:center;"><span class="fixed-3m-amt">'+fmtAmt(v)+'</span></td>').join('')+'</tr>'+(open?body:'');
+    html+='<tr class="fixed-total-row"><td>TOTAL</td>'+tot.map(v=>'<td style="text-align:center;"><span class="fixed-3m-amt">'+fmtAmt(v)+'</span></td>').join('')+'</tr></tbody></table>';
     cont.innerHTML=html;
+    document.getElementById('deptoGrpHead').onclick=()=>{deptoGrpOpen=!deptoGrpOpen;renderDeptoExpenses(k);};
     document.getElementById('deptoEditBtn').onclick=()=>{deptoEditMode=true;renderDeptoExpenses(months[curIdx]);};
     return;
   }
@@ -3435,7 +3445,6 @@ function renderDeptoExpenses(k){
   const extra=monthRows.filter(r=>!DEPTO_ITEMS.includes(r.item_name)).map(r=>r.item_name);
   const names=DEPTO_ITEMS.concat(extra);
   const[ey,em]=k.split('-');
-  html+='<div class="depto-editmonth">Editando: '+['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'][+em-1]+' '+ey+'</div>';
   html+='<table class="fixed-table"><thead><tr><th>Ítem</th><th>Vence</th><th>Monto</th><th>Pagado</th><th></th></tr></thead><tbody>';
   names.forEach(name=>{
     const r=rowFor(name);
@@ -3513,20 +3522,40 @@ function fixedEstDue(name,k,asset){
   }
   return null;
 }
+function fixedEstInfo(name,k,asset,today){
+  if(name==='Megatlon')return null; // plan prepago prorrateado: no tiene vencimiento mensual
+  const e=fixedEstDue(name,k,asset);if(!e)return null;
+  const iso=e.getFullYear()+'-'+String(e.getMonth()+1).padStart(2,'0')+'-'+String(e.getDate()).padStart(2,'0');
+  const u=dueUrgency(iso,today),dm=bpDM(e);
+  const label=e<today?'¿Venció '+dm+'?':(e.getTime()===today.getTime()?'Vencería hoy '+dm:'Vencería '+dm);
+  return{bg:u.bg,color:u.color,label};
+}
 function fixedEstLabel(name,k,asset,today){
-  const e=fixedEstDue(name,k,asset);if(!e)return '';
-  const dm=bpDM(e);
-  return e<today?'<span class="fixed-3m-status est late">¿Venció ~'+dm+'?</span>':'<span class="fixed-3m-status est">Vencería ~'+dm+'</span>';
+  const i=fixedEstInfo(name,k,asset,today);if(!i)return '';
+  return '<span class="fixed-3m-status" style="color:'+i.color+';font-weight:600;">'+i.label+'</span>';
 }
 function fixedEstCell(name,k,asset,today){
-  return '<td class="fixed-3m-empty"><span class="fixed-3m-amt" style="color:var(--text3);">—</span>'+fixedEstLabel(name,k,asset,today)+'</td>';
+  const i=fixedEstInfo(name,k,asset,today);
+  return '<td class="fixed-3m-empty"'+(i?' style="background:'+i.bg+';"':'')+'><span class="fixed-3m-amt" style="color:var(--text3);">—</span>'+fixedEstLabel(name,k,asset,today)+'</td>';
+}
+// Celda de 3 meses de un fijo (misma lógica para Gastos Fijos y Depto): pagado · por vencer · sin factura (vencimiento estimado)
+function fixedStatusCell(row,name,mk,asset,today,amtTxt){
+  const amount=row?(parseFloat(row.amount)||0):0;
+  const paid=row?row.paid_date||'':'',due=row?row.due_date||'':'';
+  if(!row||(!amount&&!paid))return fixedEstCell(name,mk,asset,today);
+  if(paid){const p=paid.split('-');return '<td class="fixed-3m-paid"><span class="fixed-3m-amt">'+amtTxt+'</span><span class="fixed-3m-status paid">'+(p.length===3?'Pagado · '+p[2]+'/'+p[1]:'Pagado')+'</span></td>';}
+  if(!due){const i=fixedEstInfo(name,mk,asset,today);return '<td style="background:'+(i?i.bg:'var(--surface2)')+';"><span class="fixed-3m-amt">'+amtTxt+'</span>'+(i?fixedEstLabel(name,mk,asset,today):'<span class="fixed-3m-status" style="color:var(--text3);">Sin fecha</span>')+'</td>';}
+  const u=dueUrgency(due,today);
+  return '<td style="background:'+u.bg+';"><span class="fixed-3m-amt">'+amtTxt+'</span><span class="fixed-3m-status" style="color:'+u.color+';font-weight:600;">'+u.label+'</span></td>';
 }
 // Vista de 3 meses agrupada (desplegables). Los datos no cambian: Seguro/Patente/Megatlon siguen siendo fijos "Mío" en los cálculos.
 const FIXED_VIEW_GROUPS=[
   {key:'family',title:'🏠 Fijos Family',items:['Expensas Diaz Velez','Gas','Internet Casa','Alarma Verisure','Movistar','Swiss Medical'],subs:[]},
-  {key:'ent',title:'🎬 Entretenimiento',items:[],subs:['Amazon Prime','HBO','Netflix','Tabs','Youtube Premium','Spotify','Meli+','Pedidos Ya+']},
-  {key:'ai',title:'🤖 AI y nube',items:[],subs:['Chat GPT Plus','Claude','Wispr Flow','Google One','iCloud','Perplexity']},
-  {key:'auto',title:'⚙️ Automáticos',items:['Seguro','Patente','Megatlon'],subs:['Monotributo']}
+  {key:'debitos',title:'💳 Débitos automáticos',children:[
+    {key:'ent',title:'🎬 Entretenimiento',items:[],subs:['Amazon Prime','HBO','Netflix','Tabs','Youtube Premium','Spotify','Meli+','Pedidos Ya+']},
+    {key:'ai',title:'🤖 AI y nube',items:[],subs:['Chat GPT Plus','Claude','Wispr Flow','Google One','iCloud','Perplexity']},
+    {key:'auto',title:'⚙️ Automáticos',items:['Seguro','Patente','Megatlon'],subs:['Monotributo']}
+  ]}
 ];
 let fixedGrpOpen={family:true};
 function renderFixed3Month(k){
@@ -3535,19 +3564,15 @@ function renderFixed3Month(k){
   const today=new Date();today.setHours(0,0,0,0);
   const getRow=(name,iso)=>fixedRows.find(r=>r.month_year===iso&&r.item_name===name&&!r.asset_name);
   const fmtShort=key=>{const[y,m]=key.split('-');return mNames[+m-1]+' '+y.slice(2);};
-  const fmtAmt=a=>a?'ARS '+Math.round(a).toLocaleString('es-AR'):'—';
+  const fmtAmt=a=>a?'ARS $'+Math.round(a).toLocaleString('es-AR'):'—';
   const isoOf=mk=>mk+'-01';
   const lastFxRow=fixedRows.find(r=>r.ars_per_usd>0);const fallbackFx=lastFxRow?parseFloat(lastFxRow.ars_per_usd):1400;
   // Celda de un fijo (monto en ARS): pagado · por vencer · sin factura (vencimiento estimado)
   const fixedCell=(item,mk)=>{
     const row=getRow(item,isoOf(mk));
     const amount=row?(parseFloat(row.amount_ars)||parseFloat(row.amount)||0):0;
-    const paid=row?row.paid_date||'':'',due=row?row.due_date||'':'';
-    if(!row||(!amount&&!paid))return{html:fixedEstCell(item,mk,null,today),ars:0};
-    if(paid){const p=paid.split('-');return{html:'<td class="fixed-3m-paid"><span class="fixed-3m-amt">'+fmtAmt(amount)+'</span><span class="fixed-3m-status paid">'+(p.length===3?'Pagado · '+p[2]+'/'+p[1]:'Pagado')+'</span></td>',ars:amount};}
-    if(!due){const est=fixedEstLabel(item,mk,null,today);return{html:'<td style="background:var(--surface2);"><span class="fixed-3m-amt">'+fmtAmt(amount)+'</span>'+(est||'<span class="fixed-3m-status" style="color:var(--text3);">Sin fecha</span>')+'</td>',ars:amount};}
-    const u=dueUrgency(due,today);
-    return{html:'<td style="background:'+u.bg+';"><span class="fixed-3m-amt">'+fmtAmt(amount)+'</span><span class="fixed-3m-status" style="color:'+u.color+';font-weight:600;">'+u.label+'</span></td>',ars:amount};
+    const shown=row&&(amount||row.paid_date);
+    return{html:fixedStatusCell(row,item,mk,null,today,fmtAmt(amount)),ars:shown?amount:0};
   };
   // Celda de una suscripción (monto del mes o el default del registro)
   const subCell=(name,mk)=>{
@@ -3561,35 +3586,54 @@ function renderFixed3Month(k){
     const fmtV=cur==='USD'?'USD '+Number(amt).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):fmtAmt(amt);
     return{html:'<td style="text-align:center;"><span class="fixed-3m-amt">'+fmtV+'</span><span class="fixed-3m-status" style="color:var(--text3);">Auto</span></td>',ars};
   };
-  // Suscripciones activas en la ventana que no están en ningún grupo → "Otras"
-  const known=new Set(FIXED_VIEW_GROUPS.flatMap(g=>g.subs.map(x=>x.toLowerCase())));
+  // Suscripciones activas en la ventana que no están en ningún grupo → "Otras" (dentro de Débitos automáticos)
+  const leafOf=g=>g.children||[g];
+  const known=new Set(FIXED_VIEW_GROUPS.flatMap(g=>leafOf(g).flatMap(c=>c.subs.map(x=>x.toLowerCase()))));
   const winSubs=[...new Set(mKeys.flatMap(mk=>getActiveSubscriptions(mk).map(s=>s.name)))];
-  const groups=FIXED_VIEW_GROUPS.map(g=>({...g,subs:g.subs.map(n=>winSubs.find(w=>w.toLowerCase()===n.toLowerCase())).filter(Boolean)}));
+  const pickSubs=c=>({...c,subs:c.subs.map(n=>winSubs.find(w=>w.toLowerCase()===n.toLowerCase())).filter(Boolean)});
   const others=winSubs.filter(n=>!known.has(n.toLowerCase()));
-  if(others.length)groups.push({key:'otras',title:'📦 Otras suscripciones',items:[],subs:others});
-  let html='<thead><tr><th>Ítem</th>'+mKeys.map(mk=>'<th>'+fmtShort(mk)+'</th>').join('')+'</tr></thead><tbody>';
-  const grand=[0,0,0];
-  groups.forEach(g=>{
+  const groups=FIXED_VIEW_GROUPS.map(g=>{
+    if(!g.children)return pickSubs(g);
+    const ch=g.children.map(pickSubs);
+    if(others.length)ch.push({key:'otras',title:'📦 Otras suscripciones',items:[],subs:others});
+    return{...g,children:ch};
+  });
+  // Arma filas de un grupo hoja: devuelve totales por mes y el html de sus ítems
+  const leafRows=(g,lvl)=>{
     const lines=[...g.items.map(n=>({n,cell:mk=>fixedCell(n,mk)})),...g.subs.map(n=>({n,cell:mk=>subCell(n,mk)}))];
-    if(!lines.length)return;
     const tot=[0,0,0];let body='';
-    const open=!!fixedGrpOpen[g.key];
     lines.forEach(l=>{
-      body+='<tr class="sub-item grp-'+g.key+(open?' visible':'')+'" data-sub="true"><td>'+l.n+'</td>';
+      body+='<tr class="sub-item visible'+(lvl===2?' lvl2':'')+'"><td>'+l.n+'</td>';
       mKeys.forEach((mk,mi)=>{const c=l.cell(mk);tot[mi]+=c.ars;body+=c.html;});
       body+='</tr>';
     });
+    return{n:lines.length,tot,body};
+  };
+  const headRow=(key,title,tot,open,cls)=>'<tr class="sub-toggle '+cls+'" data-grp="'+key+'"><td>'+(open?'▼ ':'▶ ')+title+'</td>'+tot.map(v=>'<td style="text-align:center;"><span class="fixed-3m-amt">'+fmtAmt(v)+'</span></td>').join('')+'</tr>';
+  let html='<thead><tr><th>Ítem</th>'+mKeys.map(mk=>'<th>'+fmtShort(mk)+'</th>').join('')+'</tr></thead><tbody>';
+  const grand=[0,0,0];
+  groups.forEach(g=>{
+    const open=!!fixedGrpOpen[g.key];
+    if(!g.children){
+      const r=leafRows(g,1);if(!r.n)return;
+      r.tot.forEach((v,i)=>grand[i]+=v);
+      html+=headRow(g.key,g.title,r.tot,open,'fixed-grp-head')+(open?r.body:'');
+      return;
+    }
+    const tot=[0,0,0];let inner='';
+    g.children.forEach(c=>{
+      const r=leafRows(c,2);if(!r.n)return;
+      r.tot.forEach((v,i)=>tot[i]+=v);
+      const copen=!!fixedGrpOpen[c.key];
+      inner+=headRow(c.key,c.title,r.tot,copen,'fixed-subgrp-head')+(copen?r.body:'');
+    });
     tot.forEach((v,i)=>grand[i]+=v);
-    html+='<tr class="sub-toggle fixed-grp-head" data-grp="'+g.key+'"><td>'+(open?'▼ ':'▶ ')+g.title+'</td>'+tot.map(v=>'<td style="text-align:center;"><span class="fixed-3m-amt">'+fmtAmt(v)+'</span></td>').join('')+'</tr>'+body;
+    html+=headRow(g.key,g.title,tot,open,'fixed-grp-head')+(open?inner:'');
   });
   html+='<tr class="fixed-total-row"><td>TOTAL</td>'+grand.map(v=>'<td style="text-align:center;"><span class="fixed-3m-amt">'+fmtAmt(v)+'</span></td>').join('')+'</tr></tbody>';
   const tbl=document.getElementById('fixed3MonthTable');
   tbl.innerHTML=html;
-  tbl.querySelectorAll('tr.fixed-grp-head').forEach(tr=>{tr.onclick=()=>{
-    const key=tr.dataset.grp;fixedGrpOpen[key]=!fixedGrpOpen[key];const open=fixedGrpOpen[key];
-    const td=tr.querySelector('td');td.textContent=(open?'▼ ':'▶ ')+td.textContent.replace(/^[▶▼]\s*/,'');
-    tbl.querySelectorAll('tr.grp-'+key).forEach(x=>x.classList.toggle('visible',open));
-  };});
+  tbl.querySelectorAll('tr.sub-toggle[data-grp]').forEach(tr=>{tr.onclick=()=>{fixedGrpOpen[tr.dataset.grp]=!fixedGrpOpen[tr.dataset.grp];renderFixed3Month(k);};});
 }
 function renderFixed(k){
   const[y,m]=k.split('-');
