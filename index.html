@@ -1780,7 +1780,9 @@ function ensureBalanceMonths(){
   const existing=new Set(Object.values(balData.monthCols).map(l=>String(l).toLowerCase()));
   const keys=new Set();
   (months||[]).forEach(k=>keys.add(k));
-  (fixedRows||[]).forEach(r=>{if(r.month_year)keys.add(String(r.month_year).slice(0,7));});
+  // fijos prorrateados a futuro (ej. Megatlon dic-26 a ene-28) no abren columnas de meses que no llegaron
+  const nowK=new Date().toISOString().slice(0,7);
+  (fixedRows||[]).forEach(r=>{if(r.month_year){const fk=String(r.month_year).slice(0,7);if(fk<=nowK)keys.add(fk);}});
   (mbRows||[]).forEach(r=>{if(r.month_year)keys.add(String(r.month_year).slice(0,7));});
   (incomeRows||[]).forEach(r=>{if(r.date)keys.add(String(r.date).slice(0,7));});
   for(const k of keys){
