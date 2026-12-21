@@ -517,6 +517,33 @@ main{max-width:1100px;margin:0 auto;padding:1.75rem 1.5rem;}
 .mm-sec .mm-row{border-bottom-color:var(--border)}
 .mm-sub{display:flex;justify-content:space-between;font-size:12px;color:var(--text2);padding-top:6px}
 
+/* ── Saldo con Estefanía (Gastos Fijos) ── */
+.es-bal{font-size:20px;font-weight:700;margin:2px 0 6px;line-height:1.25}
+.es-bal.pos{color:var(--green)}.es-bal.neg{color:var(--red)}.es-bal.zero{color:var(--text2)}
+.es-ifpaid{font-size:12px;color:var(--text2);margin-bottom:6px;line-height:1.4}
+.es-ifpaid .pos{color:var(--green)}.es-ifpaid .neg{color:var(--red)}
+.es-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.es-table{min-width:640px}
+.es-table td{text-align:right;font-family:'DM Mono',monospace;font-size:12px;white-space:nowrap}
+.es-table td:first-child{font-family:inherit;font-size:13px}
+.es-table th{text-align:right}
+.es-table td.pos{color:var(--green)}.es-table td.neg{color:var(--red)}
+.es-small{display:block;font-size:10px;color:var(--text3);font-family:inherit;font-weight:400}
+.es-est{display:block;font-size:10px;color:var(--amber);font-family:inherit}
+.es-chip{font-size:11px;border-radius:999px;padding:2px 8px;white-space:nowrap;font-family:inherit}
+.es-chip.ok{background:var(--green-bg);color:var(--green)}.es-chip.pend{background:var(--amber-bg);color:var(--amber)}
+.es-sec-t{font-size:11px;font-weight:600;text-transform:uppercase;color:var(--text3);letter-spacing:.05em;margin:14px 0 4px}
+.es-row{display:grid;grid-template-columns:70px 1fr auto 58px;gap:8px;align-items:center;padding:7px 4px;font-size:13px;border-bottom:1px solid var(--border)}
+.es-row .es-amt{font-family:'DM Mono',monospace;text-align:right;white-space:nowrap}
+.es-row .es-amt.pos{color:var(--green)}.es-row .es-amt.neg{color:var(--red)}
+.es-empty{font-size:12px;color:var(--text3);padding:6px 4px}
+.es-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.es-grid label{display:block;font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.es-grid .form-input{padding:8px 9px;font-size:13px}
+.es-check{display:flex!important;align-items:center;gap:6px;font-size:12px!important;color:var(--text2)!important;text-transform:none!important;letter-spacing:0!important;font-weight:500!important;margin-top:6px}
+.es-hint{font-size:11px;color:var(--text3);margin-top:3px;line-height:1.35}
+@media(max-width:640px){.es-bal{font-size:17px}.es-row{grid-template-columns:1fr auto;grid-template-areas:"d a" "n x";gap:2px 8px}.es-row>:nth-child(1){grid-area:d}.es-row>:nth-child(2){grid-area:n}.es-row>:nth-child(3){grid-area:a}.es-row>:nth-child(4){grid-area:x}.es-actions .fixed-edit-btn{flex:1 1 45%}}
+
 /* ── Gastos de María fuera de tarjeta (Family Economy) ── */
 .mo-hint{font-size:11px;color:var(--text3);margin:2px 0 10px;line-height:1.4}
 .mo-warn{font-size:12px;color:var(--amber);background:var(--amber-bg);border-radius:8px;padding:7px 10px;margin:0 0 8px;line-height:1.4}
@@ -1082,6 +1109,7 @@ main{max-width:1100px;margin:0 auto;padding:1.75rem 1.5rem;}
         </div>
       </div>
       <div class="card" id="deptoExpCard" style="margin-top:14px;"><div id="deptoExpWrap"></div></div>
+      <div class="card" id="estefCard" style="margin-top:14px;"><div id="estefWrap"></div></div>
     </div><!-- end bsub-fijos -->
   </div>
 
@@ -1711,7 +1739,7 @@ async function loadData(){
   setStatus('Cargando...','loading');
   try{
    sheetSnapshots=await fetchSheetSnapshots();
-   const[varVals,balVals,nwVals,sbExpenses,sbNw,sbFixed,sbMb,sbCb,sbSubs,sbIncome,sbFlows,sbPots,sbPins]=await Promise.all([
+   const[varVals,balVals,nwVals,sbExpenses,sbNw,sbFixed,sbMb,sbCb,sbSubs,sbIncome,sbFlows,sbPots,sbPins,sbEstef]=await Promise.all([
       fetchSheet('Variables!A:D'),
       fetchSheet("'Income and Expending'!A:BZ"),
       fetchSheet("'Net Worth'!A:BZ"),
@@ -1724,10 +1752,12 @@ async function loadData(){
       fetchIncomeEntries(),
       fetchAssetFlows(),
       fetchLittioPots(),
-      fetchHomePins()
+      fetchHomePins(),
+      fetchEstefania()
     ]);
     sbNwRows=sbNw;
     homePins=sbPins;
+    estef=sbEstef;
     assetFlows=sbFlows;
     littioPots=sbPots;
     fixedRows=sbFixed;
@@ -3813,6 +3843,7 @@ function renderFixed(k){
   const today=new Date();
   const getRow=(name)=>fixedRows.find(r=>r.month_year===iso&&r.item_name===name);
   renderDeptoExpenses(k);
+  try{renderEstefania();}catch(e){console.warn('renderEstefania:',e);}
   updateBudgetAlertDot();
   const editing=fixedEditMode;
   if(editing){
@@ -4987,6 +5018,193 @@ async function invSaveValuation(asset,raw,btn){
     renderInvestments();
   }catch(e){alert('Error al guardar: '+e.message);if(btn){btn.disabled=false;btn.textContent='✓';}}
 }
+
+// ── SALDO CON ESTEFANÍA ───────────────────────────────────────
+// Cuenta corriente con Estefanía (dueña de Díaz Vélez 256, 1°D): ella paga Verisure, Mariano paga las expensas
+// extraordinarias. Saldo > 0 = a favor de Mariano. Tablas propias (estefania-saldo.sql); no toca fixed_expenses.
+let estef={missing:false,err:null,rec:[],adj:[],set:[]};
+let estefForm=null,estefFormMonth=null,estefEditAdj=null,estefBusy=false;
+const ESTEF_ADJ_SIGN={mariano_paid_for_estefania:1,estefania_paid_for_mariano:-1};
+const ESTEF_SET_SIGN={estefania_to_mariano:-1,mariano_to_estefania:1};
+const ESTEF_ADJ_LBL={mariano_paid_for_estefania:'Pagué yo a cuenta de Estefanía',estefania_paid_for_mariano:'Pagó Estefanía a cuenta mía'};
+const ESTEF_SET_LBL={estefania_to_mariano:'Estefanía me pagó',mariano_to_estefania:'Le pagué a Estefanía'};
+const estefNum=v=>parseFloat(v)||0;
+const estefEsc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const estefK=d=>String(d||'').slice(0,7);
+const estefDay=d=>{d=String(d||'');return d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(2,4):'';};
+const estefFmt=v=>'ARS $'+Math.abs(v).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const estefSigned=v=>(v>0.004?'+':v<-0.004?'−':'')+estefFmt(v);
+const estefCls=v=>v>0.004?'pos':v<-0.004?'neg':'';
+const estefToday=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');};
+const estefMissingErr=e=>{const t=String((e&&(e.code+' '+e.message))||e||'');return /PGRST205|42P01|does not exist|schema cache|Could not find the table/i.test(t);};
+async function fetchEstefania(){
+  try{
+    const[a,b,c]=await Promise.all([
+      sb.from('estefania_reconciliation').select('*').order('month_year',{ascending:true}),
+      sb.from('estefania_adjustments').select('*').order('date',{ascending:true}),
+      sb.from('estefania_settlements').select('*').order('date',{ascending:true})
+    ]);
+    const er=a.error||b.error||c.error;
+    if(er){console.warn('estefania fetch (¿falta estefania-saldo.sql?):',er.message);return{missing:estefMissingErr(er),err:er.message,rec:[],adj:[],set:[]};}
+    return{missing:false,err:null,rec:a.data||[],adj:b.data||[],set:c.data||[]};
+  }catch(e){return{missing:false,err:e.message,rec:[],adj:[],set:[]};}
+}
+function estefCompute(){
+  const keys=new Set();
+  estef.rec.forEach(r=>keys.add(estefK(r.month_year)));
+  estef.adj.forEach(a=>keys.add(estefK(a.month_year||a.date)));
+  estef.set.forEach(x=>keys.add(estefK(x.date)));
+  let acc=0;const rows=[],unpaid=[];
+  [...keys].filter(Boolean).sort().forEach(k=>{
+    const r=estef.rec.find(x=>estefK(x.month_year)===k)||null;
+    const ver=r?estefNum(r.verisure_amount):0,ext=r?estefNum(r.extraordinarias_amount):0,paid=!!(r&&r.extraordinarias_paid);
+    const net=(paid?ext:0)-ver; // las extraordinarias cuentan solo si ya las pagaste
+    const adj=estef.adj.filter(a=>estefK(a.month_year||a.date)===k).reduce((s,a)=>s+(ESTEF_ADJ_SIGN[a.direction]||0)*estefNum(a.amount),0);
+    const set=estef.set.filter(x=>estefK(x.date)===k).reduce((s,x)=>s+(ESTEF_SET_SIGN[x.direction]||0)*estefNum(x.amount),0);
+    acc=Math.round((acc+net+adj+set)*100)/100;
+    if(r&&!paid&&ext>0)unpaid.push({k,ext});
+    rows.push({k,r,ver,ext,paid,net,adj,set,acc});
+  });
+  return{rows,balance:acc,unpaid,ifPaid:Math.round((acc+unpaid.reduce((s,u)=>s+u.ext,0))*100)/100};
+}
+function estefLabel(b){
+  if(Math.abs(b)<0.5)return{cls:'zero',txt:'Saldado'};
+  return b>0?{cls:'pos',txt:'A tu favor: te debe Estefanía '+estefFmt(b)}:{cls:'neg',txt:'En contra: le debés a Estefanía '+estefFmt(b)};
+}
+function estefVerisureFixed(k){ // monto de 'Alarma Verisure' en Gastos Fijos de ese mes (sugerencia)
+  const r=(fixedRows||[]).find(x=>String(x.month_year).slice(0,7)===k&&x.item_name==='Alarma Verisure'&&!x.asset_name);
+  if(!r)return 0;return r.currency==='USD'?estefNum(r.amount_ars):(estefNum(r.amount_ars)||estefNum(r.amount));
+}
+function estefFormHtml(C){
+  const btns='<div class="mo-foot"><span style="flex:1"></span><button class="btn-secondary" type="button" data-esact="cancel">Cancelar</button><button class="btn-primary" type="button" data-esact="save">Guardar</button></div><div class="form-error" id="esErr"></div>';
+  if(estefForm==='month'){
+    const k=estefFormMonth||months[curIdx]||estefToday().slice(0,7);
+    const r=estef.rec.find(x=>estefK(x.month_year)===k)||null;
+    const fixedV=estefVerisureFixed(k);
+    const verSaved=r?estefNum(r.verisure_amount):0;
+    const sug=!verSaved&&fixedV>0;
+    const ver=verSaved||(sug?fixedV:'');
+    return '<div class="mo-form"><div class="mo-form-t">Editar mes · '+mnName(k)+'</div><div class="es-grid">'+
+      '<div><label for="esMMonth">Mes</label><input type="month" class="form-input" id="esMMonth" value="'+k+'"></div>'+
+      '<div><label for="esMVer">Verisure (pagó Estefanía)</label><input type="number" class="form-input" id="esMVer" min="0" step="0.01" inputmode="decimal" value="'+ver+'">'+
+        (sug?'<div class="es-hint">Sugerido de Gastos Fijos (Alarma Verisure). Editalo si la factura fue otra.</div>':(fixedV>0&&Math.abs(fixedV-verSaved)>0.5?'<div class="es-hint">En Gastos Fijos figura '+estefFmt(fixedV)+'.</div>':''))+
+        '<label class="es-check"><input type="checkbox" id="esMVerEst"'+(r?(r.verisure_estimated?' checked':''):(sug?'':''))+'> Monto estimado</label></div>'+
+      '<div><label for="esMExt">Extraordinarias (pagaste vos)</label><input type="number" class="form-input" id="esMExt" min="0" step="0.01" inputmode="decimal" value="'+(r?estefNum(r.extraordinarias_amount)||'':'')+'">'+
+        '<label class="es-check"><input type="checkbox" id="esMPaid"'+(r&&r.extraordinarias_paid?' checked':'')+'> Ya las pagué</label></div>'+
+      '<div><label for="esMPDate">Fecha de pago</label><input type="date" class="form-input" id="esMPDate" value="'+(r&&r.extraordinarias_paid_date?String(r.extraordinarias_paid_date).slice(0,10):'')+'"></div>'+
+      '<div style="grid-column:1/-1"><label for="esMNotes">Nota</label><input type="text" class="form-input" id="esMNotes" value="'+estefEsc(r&&r.notes||'')+'" placeholder="Opcional"></div>'+
+      '</div>'+btns+'</div>';
+  }
+  if(estefForm==='adj'){
+    const a=estefEditAdj?estef.adj.find(x=>x.id===estefEditAdj):null;
+    const dir=a?a.direction:'mariano_paid_for_estefania';
+    return '<div class="mo-form"><div class="mo-form-t">'+(a?'Editar gasto puntual':'Nuevo gasto puntual')+'</div><div class="es-grid">'+
+      '<div><label for="esADate">Fecha</label><input type="date" class="form-input" id="esADate" value="'+(a?String(a.date).slice(0,10):estefToday())+'"></div>'+
+      '<div><label for="esADesc">Concepto</label><input type="text" class="form-input" id="esADesc" placeholder="Ej: Cerrajero" value="'+estefEsc(a?a.description:'')+'"></div>'+
+      '<div><label for="esAAmt">Monto ARS</label><input type="number" class="form-input" id="esAAmt" min="0" step="0.01" inputmode="decimal" value="'+(a?estefNum(a.amount):'')+'"></div>'+
+      '<div><label for="esADir">Quién pagó</label><select class="form-input" id="esADir">'+Object.keys(ESTEF_ADJ_LBL).map(d=>'<option value="'+d+'"'+(d===dir?' selected':'')+'>'+ESTEF_ADJ_LBL[d]+'</option>').join('')+'</select></div>'+
+      '<div style="grid-column:1/-1"><label for="esANotes">Nota</label><input type="text" class="form-input" id="esANotes" placeholder="Opcional" value="'+estefEsc(a&&a.notes||'')+'"></div>'+
+      '</div>'+btns+'</div>';
+  }
+  if(estefForm==='set'){
+    const L=estefLabel(C.balance);
+    return '<div class="mo-form"><div class="mo-form-t">Registrar pago / saldar</div><div class="es-hint" style="margin:-4px 0 8px">Saldo actual: <b>'+L.txt+'</b></div><div class="es-grid">'+
+      '<div><label for="esSDate">Fecha</label><input type="date" class="form-input" id="esSDate" value="'+estefToday()+'"></div>'+
+      '<div><label for="esSAmt">Monto ARS</label><input type="number" class="form-input" id="esSAmt" min="0" step="0.01" inputmode="decimal"></div>'+
+      '<div><label for="esSDir">Dirección</label><select class="form-input" id="esSDir">'+Object.keys(ESTEF_SET_LBL).map(d=>'<option value="'+d+'"'+((C.balance<0?'mariano_to_estefania':'estefania_to_mariano')===d?' selected':'')+'>'+ESTEF_SET_LBL[d]+'</option>').join('')+'</select></div>'+
+      '<div style="grid-column:1/-1"><label for="esSNotes">Nota</label><input type="text" class="form-input" id="esSNotes" placeholder="Opcional"></div>'+
+      '</div><div class="mo-foot"><button class="btn-secondary" type="button" data-esact="saldar">Saldar todo</button><span style="flex:1"></span><button class="btn-secondary" type="button" data-esact="cancel">Cancelar</button><button class="btn-primary" type="button" data-esact="save">Guardar</button></div><div class="form-error" id="esErr"></div></div>';
+  }
+  return '';
+}
+function renderEstefania(){
+  const w=document.getElementById('estefWrap');if(!w)return;
+  const head='<div class="fixed-header-bar"><div class="card-title">Saldo con Estefanía</div></div><div class="depto-sub" style="margin:-4px 0 10px;">Díaz Vélez 256, 1°D · ella paga Verisure, vos pagás las expensas extraordinarias</div>';
+  if(estef.missing){w.innerHTML=head+'<div class="mo-warn">⚠ Falta correr estefania-saldo.sql en Supabase (SQL Editor).</div>';return;}
+  if(estef.err){w.innerHTML=head+'<div class="mo-warn">⚠ No se pudo leer el saldo con Estefanía: '+estefEsc(estef.err)+'</div>';return;}
+  const C=estefCompute();const L=estefLabel(C.balance);
+  let html=head+'<div class="es-bal '+L.cls+'">'+L.txt+'</div>';
+  if(C.unpaid.length){const L2=estefLabel(C.ifPaid);html+='<div class="es-ifpaid">Saldo si pagás las extraordinarias de '+C.unpaid.map(u=>mnName(u.k)).join(' y ')+': <b class="'+L2.cls+'">'+L2.txt+'</b></div>';}
+  html+='<div class="es-actions"><button class="fixed-edit-btn" type="button" data-es="month">Editar mes</button><button class="fixed-edit-btn" type="button" data-es="adj">+ Gasto puntual</button><button class="fixed-edit-btn" type="button" data-es="set">Registrar pago / saldar</button></div>';
+  html+=estefFormHtml(C);
+  if(!C.rows.length)html+='<div class="es-empty">Todavía no hay meses cargados.</div>';
+  else{
+    html+='<div class="fixed-table-wrap"><table class="fixed-table es-table"><thead><tr><th style="text-align:left">Mes</th><th>Verisure</th><th>Extraordinarias Díaz Vélez</th><th>Neto del mes</th><th>Saldo acumulado</th><th style="text-align:center">Estado extraordinarias</th><th></th></tr></thead><tbody>'+
+    C.rows.map(x=>{
+      const r=x.r;
+      const ver=r?estefFmt(x.ver)+(r.verisure_estimated?'<span class="es-est">(estimado)</span>':''):'—';
+      const ext=r&&x.ext?estefFmt(x.ext):'—';
+      const netNote=r&&!x.paid&&x.ext>0?'<span class="es-small">sin contar extraordinarias</span>':'';
+      const other=x.adj+x.set;
+      const accNote=Math.abs(other)>0.004?'<span class="es-small">incluye '+(x.adj?'gastos puntuales':'')+(x.adj&&x.set?' y ':'')+(x.set?'pagos':'')+' '+estefSigned(other)+'</span>':'';
+      const st=!r?'—':(x.paid?'<span class="es-chip ok">pagada'+(r.extraordinarias_paid_date?' '+estefDay(r.extraordinarias_paid_date).slice(0,5):'')+'</span>':'<span class="es-chip pend">pendiente</span>');
+      return '<tr><td>'+mnName(x.k)+'</td><td>'+ver+'</td><td>'+ext+'</td><td class="'+(r?estefCls(x.net):'')+'">'+(r?estefSigned(x.net):'—')+netNote+'</td><td class="'+estefCls(x.acc)+'">'+estefSigned(x.acc)+accNote+'</td><td style="text-align:center">'+st+'</td><td><button class="txn-action-btn" type="button" data-esmonth="'+x.k+'" title="Editar mes">✏</button></td></tr>';
+    }).join('')+'</tbody></table></div>';
+  }
+  html+='<div class="es-sec-t">Gastos puntuales</div>'+(estef.adj.length?estef.adj.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(a=>{
+    const sg=(ESTEF_ADJ_SIGN[a.direction]||0)*estefNum(a.amount);
+    return '<div class="es-row"><div class="month-exp-date">'+estefDay(a.date)+'</div><div style="min-width:0"><div class="month-exp-name">'+estefEsc(a.description)+'</div><span class="es-small">'+(ESTEF_ADJ_LBL[a.direction]||a.direction)+(a.notes?' · '+estefEsc(a.notes):'')+'</span></div><div class="es-amt '+estefCls(sg)+'">'+estefSigned(sg)+'</div><div class="month-exp-actions"><button class="txn-action-btn" type="button" data-esadj="edit" data-id="'+a.id+'" title="Editar">✏</button><button class="txn-action-btn danger" type="button" data-esadj="del" data-id="'+a.id+'" title="Borrar">🗑</button></div></div>';
+  }).join(''):'<div class="es-empty">Sin gastos puntuales.</div>');
+  html+='<div class="es-sec-t">Pagos / saldos</div>'+(estef.set.length?estef.set.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(x=>{
+    const sg=(ESTEF_SET_SIGN[x.direction]||0)*estefNum(x.amount);
+    return '<div class="es-row"><div class="month-exp-date">'+estefDay(x.date)+'</div><div style="min-width:0"><div class="month-exp-name">'+(ESTEF_SET_LBL[x.direction]||x.direction)+'</div>'+(x.notes?'<span class="es-small">'+estefEsc(x.notes)+'</span>':'')+'</div><div class="es-amt">'+estefFmt(x.amount)+'</div><div class="month-exp-actions"><button class="txn-action-btn danger" type="button" data-esset="del" data-id="'+x.id+'" title="Borrar">🗑</button></div></div>';
+  }).join(''):'<div class="es-empty">Sin pagos registrados.</div>');
+  w.innerHTML=html;
+}
+async function estefReload(msg){estef=await fetchEstefania();estefForm=null;estefEditAdj=null;renderEstefania();if(msg)setStatus(msg,'ok');}
+function estefOpen(kind,opts){estefForm=kind;estefFormMonth=(opts&&opts.month)||null;estefEditAdj=(opts&&opts.adj)||null;renderEstefania();const box=document.querySelector('#estefWrap .mo-form');if(box)box.scrollIntoView({block:'nearest'});}
+async function estefSave(){
+  if(estefBusy)return;
+  const g=id=>document.getElementById(id);const err=g('esErr');if(err)err.textContent='';
+  const fail=m=>{if(err)err.textContent=m;};
+  let q;
+  if(estefForm==='month'){
+    const k=g('esMMonth').value;if(!/^\d{4}-\d{2}$/.test(k))return fail('Elegí el mes.');
+    const ver=estefNum(g('esMVer').value),ext=estefNum(g('esMExt').value);
+    if(ver<0||ext<0)return fail('Los montos no pueden ser negativos.');
+    const paid=g('esMPaid').checked,pd=g('esMPDate').value;
+    q=sb.from('estefania_reconciliation').upsert([{month_year:k+'-01',verisure_amount:Math.round(ver*100)/100,verisure_estimated:g('esMVerEst').checked,extraordinarias_amount:Math.round(ext*100)/100,extraordinarias_paid:paid,extraordinarias_paid_date:paid&&pd?pd:null,notes:g('esMNotes').value.trim()||null,updated_at:new Date().toISOString()}],{onConflict:'month_year'});
+  }else if(estefForm==='adj'){
+    const date=g('esADate').value,desc=g('esADesc').value.trim(),amt=Math.round(estefNum(g('esAAmt').value)*100)/100;
+    if(!date)return fail('Falta la fecha.');if(!desc)return fail('Falta el concepto.');if(!(amt>0))return fail('El monto debe ser mayor a 0.');
+    const row={date,month_year:date.slice(0,7)+'-01',description:desc,amount:amt,direction:g('esADir').value,notes:g('esANotes').value.trim()||null};
+    q=estefEditAdj?sb.from('estefania_adjustments').update(row).eq('id',estefEditAdj):sb.from('estefania_adjustments').insert(row);
+  }else if(estefForm==='set'){
+    const date=g('esSDate').value,amt=Math.round(estefNum(g('esSAmt').value)*100)/100;
+    if(!date)return fail('Falta la fecha.');if(!(amt>0))return fail('El monto debe ser mayor a 0.');
+    q=sb.from('estefania_settlements').insert({date,amount:amt,direction:g('esSDir').value,notes:g('esSNotes').value.trim()||null});
+  }else return;
+  estefBusy=true;const b=document.querySelector('#estefWrap [data-esact="save"]');if(b){b.disabled=true;b.textContent='Guardando…';}
+  try{const{error}=await q;if(error)throw new Error(error.message);await estefReload('✓ Saldo con Estefanía actualizado');}
+  catch(e){fail(estefMissingErr(e)?'Falta correr estefania-saldo.sql en Supabase.':'Error al guardar: '+e.message);if(b){b.disabled=false;b.textContent='Guardar';}}
+  finally{estefBusy=false;}
+}
+async function estefDelete(table,id,what){
+  if(!confirm('¿Borrar '+what+'? No se puede deshacer.'))return;
+  try{const{error}=await sb.from(table).delete().eq('id',id);if(error)throw new Error(error.message);await estefReload('✓ Borrado');}
+  catch(e){alert('Error al borrar: '+e.message);}
+}
+(function(){
+  const w=document.getElementById('estefWrap');if(!w)return;
+  w.addEventListener('click',e=>{
+    const t=e.target.closest('button');if(!t||!w.contains(t))return;
+    if(t.dataset.es){estefOpen(t.dataset.es);return;}
+    if(t.dataset.esmonth){estefOpen('month',{month:t.dataset.esmonth});return;}
+    if(t.dataset.esadj){const a=estef.adj.find(x=>x.id===t.dataset.id);if(!a)return;if(t.dataset.esadj==='edit')estefOpen('adj',{adj:a.id});else estefDelete('estefania_adjustments',a.id,'el gasto puntual "'+a.description+'" de '+estefFmt(a.amount));return;}
+    if(t.dataset.esset){const x=estef.set.find(y=>y.id===t.dataset.id);if(x)estefDelete('estefania_settlements',x.id,'el pago "'+(ESTEF_SET_LBL[x.direction]||'')+'" de '+estefFmt(x.amount)+' del '+estefDay(x.date));return;}
+    const act=t.dataset.esact;
+    if(act==='cancel'){estefForm=null;estefEditAdj=null;renderEstefania();}
+    else if(act==='save')estefSave();
+    else if(act==='saldar'){
+      const b=estefCompute().balance;const err=document.getElementById('esErr');
+      if(Math.abs(b)<0.5){if(err)err.textContent='Ya está saldado.';return;}
+      document.getElementById('esSAmt').value=Math.abs(b).toFixed(2);
+      document.getElementById('esSDir').value=b>0?'estefania_to_mariano':'mariano_to_estefania';
+      const n=document.getElementById('esSNotes');if(n&&!n.value)n.value='Saldo total';
+    }
+  });
+  w.addEventListener('change',e=>{if(e.target&&e.target.id==='esMMonth'&&/^\d{4}-\d{2}$/.test(e.target.value)){estefFormMonth=e.target.value;renderEstefania();}});
+})();
 
 // ── LITTIO POTS ───────────────────────────────────────────────
 function potMaturity(p){const d=new Date(p.start_date+'T00:00:00');d.setDate(d.getDate()+(parseInt(p.term_days)||0));return d;}
