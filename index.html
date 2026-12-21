@@ -517,6 +517,29 @@ main{max-width:1100px;margin:0 auto;padding:1.75rem 1.5rem;}
 .mm-sec .mm-row{border-bottom-color:var(--border)}
 .mm-sub{display:flex;justify-content:space-between;font-size:12px;color:var(--text2);padding-top:6px}
 
+/* ── Gastos de María fuera de tarjeta (Family Economy) ── */
+.mo-hint{font-size:11px;color:var(--text3);margin:2px 0 10px;line-height:1.4}
+.mo-warn{font-size:12px;color:var(--amber);background:var(--amber-bg);border-radius:8px;padding:7px 10px;margin:0 0 8px;line-height:1.4}
+.mo-add{padding:8px 16px;font-size:13px}
+.mo-form{background:var(--surface2);border-radius:10px;padding:12px;margin:10px 0}
+.mo-form-t{font-size:12px;font-weight:700;margin-bottom:8px}
+.mo-grid{display:grid;grid-template-columns:140px 1fr 130px 170px;gap:8px}
+.mo-grid label{display:block;font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.mo-grid .form-input{padding:8px 9px;font-size:13px}
+.mo-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.mo-foot .fx-display{flex:1;min-width:180px;font-size:12px;padding:6px 9px}
+.mo-list{margin-top:10px}
+.mo-row{display:grid;grid-template-columns:52px 1fr auto 62px;gap:8px;align-items:center;padding:7px 4px;font-size:13px;border-bottom:1px solid var(--border)}
+.mo-name{min-width:0}
+.mo-name .month-exp-cat-badge{margin-top:3px}
+.mo-tag{font-size:10px;color:var(--amber);margin-left:6px;white-space:nowrap}
+.mo-amt{text-align:right;font-family:'DM Mono',monospace;font-weight:500;white-space:nowrap}
+.mo-amt small{display:block;color:var(--text3);font-size:10px;font-weight:400}
+.mo-empty{padding:.8rem;text-align:center;color:var(--text3);font-size:13px}
+.mo-total{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;padding:10px 4px 0;font-weight:700;font-size:13px}
+.mo-total .mono{font-family:'DM Mono',monospace}
+@media(max-width:640px){.mo-grid{grid-template-columns:1fr 1fr}.mo-grid>div:nth-child(2){grid-column:1/-1;order:-1}.mo-row{grid-template-columns:40px 1fr auto 58px;gap:6px}.mo-foot .btn-primary,.mo-foot .btn-secondary{flex:1}}
+
 /* SAVINGS BAR */
 .savings-bar-wrap{margin-top:1rem;}
 .savings-bar-label{display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:6px;}
@@ -990,6 +1013,27 @@ main{max-width:1100px;margin:0 auto;padding:1.75rem 1.5rem;}
       <div class="chart-body" id="expListBody">
         <div id="monthExpensesList"></div>
       </div>
+    </div>
+    <!-- 3b. Gastos de María fuera de tarjeta (solo Family Economy) -->
+    <div class="card mo-card" id="moCard" style="display:none;">
+      <div class="card-title-row"><div class="card-title">👛 Gastos de María (manual / fuera de tarjeta) · <span id="moMonth"></span></div></div>
+      <div class="mo-hint">Solo gastos de la casa pagados por María fuera de tarjeta (efectivo / transferencias). No cargar compras con tarjeta ni gastos personales.</div>
+      <div id="moWarn"></div>
+      <button class="add-expense-btn mo-add" id="moAddBtn" type="button"><span style="font-size:16px;line-height:1;">+</span><span>Agregar gasto de María</span></button>
+      <div class="mo-form" id="moForm" style="display:none;">
+        <div class="mo-form-t" id="moFormTitle">Nuevo gasto de María</div>
+        <div class="mo-grid">
+          <div><label for="moDate">Fecha</label><input type="date" class="form-input" id="moDate"></div>
+          <div><label for="moName">Nombre</label><input type="text" class="form-input" id="moName" placeholder="Ej: Limpieza, verdulería" autocomplete="off"></div>
+          <div><label for="moAmount">Monto ARS</label><input type="number" class="form-input" id="moAmount" min="0" step="1" inputmode="decimal" placeholder="0"></div>
+          <div><label for="moCat">Categoría</label><select class="form-input" id="moCat"></select></div>
+        </div>
+        <div class="mo-warn" id="moCatWarn" style="display:none;margin:8px 0 0;"></div>
+        <div class="mo-foot"><div class="fx-display" id="moFx">—</div><input type="number" class="form-input" id="moFxManual" placeholder="TC manual" min="0" step="1" style="display:none;width:120px;"><button class="btn-secondary" id="moCancel" type="button">Cancelar</button><button class="btn-primary" id="moSave" type="button">Guardar</button></div>
+        <div class="form-error" id="moErr"></div>
+      </div>
+      <div class="mo-list" id="moList"></div>
+      <div class="mo-total" id="moTotal"></div>
     </div>
     <!-- 4. Charts: solo en pop-up -->
     <button class="bp-charts-btn" id="chartsOpenBtn" type="button">📊 Ver gráficos</button>
@@ -2291,6 +2335,132 @@ async function saveMaria(){
   const m=document.getElementById('mariaModal');if(m)m.onclick=e=>{if(e.target===m)closeMariaModal();};
 })();
 
+// ══════════ Gastos de María fuera de tarjeta (Family Economy) ══════════
+// Gastos de la casa que María paga con su plata (efectivo / transferencia), cargados uno por uno durante el mes.
+// Son filas de expenses con scope='casa' y payer='maria': suman en Family Economy y en casaMioSummary ("Ya puso de su plata").
+const MO_PREFIX='María paga · ';
+const MO_CATS=[...new Set([...SCOPE_CASA_CATS,'Suplementos','Otros'])];
+let moEditId=null,moFx=null,moBusy=false;
+const moEsc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const moIso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const moIsMonthly=r=>r.name===mariaLineName('own',r.cat); // línea de cierre del modal "Cargar mes de María"
+function moRows(k){return varRows.filter(r=>r.payer==='maria'&&mk(r.date)===k).sort((a,b)=>b.date-a.date);}
+function moMonthlyCats(k){return [...new Set(moRows(k).filter(moIsMonthly).map(r=>r.cat))];}
+function renderMariaOwn(k){
+  const card=document.getElementById('moCard');if(!card)return;
+  if(budgetScope!=='casa'){card.style.display='none';return;}
+  card.style.display='block';
+  document.getElementById('moMonth').textContent=mnName(k);
+  const rows=moRows(k);
+  document.getElementById('moWarn').innerHTML=moMonthlyCats(k).map(c=>'<div class="mo-warn">⚠ Ya hay un total mensual de María para <b>'+moEsc(c)+'</b>; revisá que no se duplique.</div>').join('');
+  const list=document.getElementById('moList');
+  list.innerHTML=rows.length?rows.map(r=>{
+    const col=catColorMap[r.cat]||'#888';
+    const usd=r.amtUsd||(r.fx>0?r.amt/r.fx:0);
+    return '<div class="mo-row"><div class="month-exp-date">'+fmtDay(r.date)+'</div>'+
+      '<div class="mo-name"><div class="month-exp-name" title="'+moEsc(r.name)+'">'+moEsc(r.name.replace(MO_PREFIX,''))+'</div>'+
+      '<span class="month-exp-cat-badge" style="color:'+col+';background:'+col+'1a;">'+moEsc(r.cat)+'</span>'+(moIsMonthly(r)?'<span class="mo-tag">total mensual</span>':'')+'</div>'+
+      '<div class="mo-amt">'+fmtARS(r.amt)+'<small>US$ '+usd.toLocaleString('es-AR',{maximumFractionDigits:2})+'</small></div>'+
+      '<div class="month-exp-actions"><button class="txn-action-btn" data-moact="edit" data-id="'+r.id+'" title="Editar">✏</button><button class="txn-action-btn danger" data-moact="del" data-id="'+r.id+'" title="Borrar">🗑</button></div></div>';
+  }).join(''):'<div class="mo-empty">Todavía no hay gastos de María fuera de tarjeta en '+mnName(k)+'.</div>';
+  const ars=rows.reduce((s,r)=>s+r.amt,0),usd=rows.reduce((s,r)=>s+(r.amtUsd||(r.fx>0?r.amt/r.fx:0)),0);
+  document.getElementById('moTotal').innerHTML='<span>María lleva gastado de su plata este mes</span><span class="mono">ARS '+fmtARS(ars)+' · US$ '+Math.round(usd).toLocaleString('es-AR')+'</span>';
+  moCatWarnUpd();
+}
+function moCatWarnUpd(){
+  const el=document.getElementById('moCatWarn');if(!el)return;
+  const form=document.getElementById('moForm');const cat=document.getElementById('moCat').value,date=document.getElementById('moDate').value;
+  if(!form||form.style.display==='none'||!cat||!date){el.style.display='none';return;}
+  const has=moMonthlyCats(date.slice(0,7)).includes(cat);
+  el.style.display=has?'block':'none';
+  if(has)el.innerHTML='⚠ Ya hay un total mensual de María para <b>'+moEsc(cat)+'</b>; revisá que no se duplique.';
+}
+async function moOpenForm(row){
+  moEditId=row?row.id:null;moFx=null;
+  const k=months[curIdx];const today=new Date();
+  document.getElementById('moFormTitle').textContent=row?'Editar gasto de María':'Nuevo gasto de María';
+  const cats=row&&!MO_CATS.includes(row.cat)?MO_CATS.concat([row.cat]):MO_CATS;
+  const sel=document.getElementById('moCat');
+  sel.innerHTML='<option value="">Elegí…</option>'+cats.map(c=>'<option value="'+moEsc(c)+'">'+catIcon(c)+' '+moEsc(c)+'</option>').join('');
+  sel.value=row?row.cat:'';
+  // default hoy; si estás mirando otro mes, el último día de ese mes (así aparece en la lista que estás viendo)
+  document.getElementById('moDate').value=row?moIso(row.date):(k&&k!==mk(today)?homeLastDay(k):moIso(today));
+  document.getElementById('moName').value=row?row.name.replace(MO_PREFIX,''):'';
+  document.getElementById('moAmount').value=row?row.amt:'';
+  document.getElementById('moErr').textContent='';
+  const fxEl=document.getElementById('moFx'),man=document.getElementById('moFxManual');
+  man.style.display='none';man.value='';
+  document.getElementById('moForm').style.display='block';
+  document.getElementById('moAddBtn').style.display='none';
+  moCatWarnUpd();
+  setTimeout(()=>{try{document.getElementById(row?'moAmount':'moName').focus();}catch(e){}},50);
+  if(row){moFx=row.fx||null;fxEl.className='fx-display ok';fxEl.textContent='TC original (no se modifica al editar): '+fmtFx(row.fx||0);return;}
+  fxEl.className='fx-display';fxEl.textContent='Obteniendo TC blue...';
+  try{const fx=await fetchBlueRate();moFx=fx;fxEl.className='fx-display ok';fxEl.textContent='TC blue (promedio compra/venta): '+fmtFx(fx);}
+  catch(e){fxEl.className='fx-display error';fxEl.textContent='No se pudo obtener TC blue: ingresá uno manual';man.style.display='block';}
+}
+function moCloseForm(){
+  moEditId=null;moFx=null;
+  document.getElementById('moForm').style.display='none';
+  document.getElementById('moAddBtn').style.display='';
+  document.getElementById('moCatWarn').style.display='none';
+}
+async function moSave(){
+  if(moBusy)return;
+  const err=document.getElementById('moErr');err.textContent='';
+  const date=document.getElementById('moDate').value;
+  const raw=document.getElementById('moName').value.trim();
+  const amount=Math.round((parseFloat(document.getElementById('moAmount').value)||0)*100)/100;
+  const cat=document.getElementById('moCat').value;
+  const editing=moEditId?varRows.find(r=>r.id===moEditId&&r.payer==='maria'):null;
+  if(moEditId&&!editing){err.textContent='No encuentro ese gasto de María.';return;}
+  if(!date){err.textContent='Falta la fecha.';return;}
+  if(date<CUTOFF_DATE){err.textContent='La fecha debe ser '+CUTOFF_DATE+' o posterior.';return;}
+  if(!raw){err.textContent='Falta el nombre.';return;}
+  if(!(amount>0)){err.textContent='El monto debe ser mayor a 0.';return;}
+  if(!cat||!(MO_CATS.includes(cat)||(editing&&editing.cat===cat))){err.textContent='Elegí una categoría de la casa.';return;}
+  let fx=moFx;
+  if(!(fx>0)){const m=parseFloat(document.getElementById('moFxManual').value);if(m>0)fx=m;}
+  if(!(fx>0)){err.textContent='Falta el tipo de cambio.';return;}
+  let name=raw.startsWith(MO_PREFIX)?raw:MO_PREFIX+raw;
+  // no pisar las líneas de cierre que maneja el modal "Cargar mes de María" (las reescribe o borra al guardar)
+  if(MARIA_CATS.some(c=>name===mariaLineName('own',c))&&!(editing&&editing.name===name))name+=' (manual)';
+  const dup=varRows.find(r=>r.payer==='maria'&&r.id!==moEditId&&moIso(r.date)===date&&r.cat===cat&&Math.abs(r.amt-amount)<0.5);
+  if(dup&&!confirm('Ya hay un gasto de María del '+fmtDay(dup.date)+' por '+fmtARS(dup.amt)+' en '+cat+' ("'+dup.name+'").\n¿Guardarlo igual?'))return;
+  const payload={date,name,amount,category:cat,ars_per_usd:fx,amount_usd:Math.round(amount/fx*100)/100,currency:'ARS',is_extraordinary:false,scope:'casa',payer:'maria'};
+  const btn=document.getElementById('moSave');moBusy=true;btn.disabled=true;btn.textContent='Guardando…';
+  try{
+    const{error}=moEditId?await sb.from('expenses').update(payload).eq('id',moEditId).eq('payer','maria'):await sb.from('expenses').insert(payload);
+    if(error)throw new Error(error.message);
+    moCloseForm();setStatus('✓ Gasto de María guardado','ok');
+    await loadData();
+  }catch(e){err.textContent=isMissingScopeCol(e)?SCOPE_SQL_HINT:('Error al guardar: '+e.message);}
+  finally{moBusy=false;btn.disabled=false;btn.textContent='Guardar';}
+}
+async function moDelete(id,btn){
+  const row=moRows(months[curIdx]).find(r=>r.id===id);
+  if(!row){alert('No encuentro ese gasto de María.');return;}
+  if(!confirm('¿Borrar "'+row.name+'" de '+fmtARS(row.amt)+'? No se puede deshacer.'))return;
+  if(btn)btn.disabled=true;
+  try{const{error}=await sb.from('expenses').delete().eq('id',id).eq('payer','maria');if(error)throw new Error(error.message);if(moEditId===id)moCloseForm();setStatus('✓ Gasto de María borrado','ok');await loadData();}
+  catch(e){alert('Error al borrar: '+e.message);if(btn)btn.disabled=false;}
+}
+(function(){
+  const g=id=>document.getElementById(id);
+  if(!g('moCard'))return;
+  g('moAddBtn').onclick=()=>moOpenForm(null);
+  g('moCancel').onclick=moCloseForm;
+  g('moSave').onclick=moSave;
+  g('moCat').onchange=moCatWarnUpd;g('moDate').onchange=moCatWarnUpd;
+  ['moName','moAmount'].forEach(id=>g(id).addEventListener('keydown',e=>{if(e.key==='Enter')moSave();}));
+  g('moList').onclick=e=>{
+    const b=e.target.closest('[data-moact]');if(!b)return;
+    const id=b.dataset.id;
+    if(b.dataset.moact==='edit'){const row=moRows(months[curIdx]).find(r=>r.id===id);if(row)moOpenForm(row);}
+    else moDelete(id,b);
+  };
+})();
+
 // ══════════ COACH v0 — placeholder con 2 lecturas del mes cerrado (a definir con Mariano) ══════════
 function renderCoach(k,name){
   const el=document.getElementById('coachBody');if(!el)return;
@@ -3124,6 +3294,7 @@ function renderBudget(k){
   else renderMonthExpensesList(k);
   const ct=document.getElementById('chartsModalTitle');if(ct)ct.textContent='Gráficos · '+(budgetScope==='casa'?'Family Economy':'Personal')+' · '+mnName(k);
   renderFamExtras(k);
+  try{renderMariaOwn(k);}catch(e){console.warn('renderMariaOwn:',e);}
 }
 // ── Family Economy: cards (solo en la solapa Casa), con toggle ARS/USD ──
 let famCur='ARS';
