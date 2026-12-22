@@ -517,6 +517,69 @@ main{max-width:1100px;margin:0 auto;padding:1.75rem 1.5rem;}
 .mm-sec .mm-row{border-bottom-color:var(--border)}
 .mm-sub{display:flex;justify-content:space-between;font-size:12px;color:var(--text2);padding-top:6px}
 
+/* ── Airbnb · Depto Libertador (detalle en Investments) ── */
+.ab-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin:4px 0 12px;overflow-x:auto}
+.ab-tab{padding:.55rem 1rem;font-size:12.5px;font-weight:500;color:var(--text3);background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;font-family:'DM Sans',sans-serif;white-space:nowrap}
+.ab-tab.active{color:var(--text);border-bottom-color:var(--primary)}
+.ab-monthbar{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.ab-monthbar .form-input{width:auto;padding:6px 9px;font-size:13px}
+.ab-nav{background:var(--surface2);border:1px solid var(--border);border-radius:6px;width:30px;height:32px;cursor:pointer;font-size:16px;color:var(--text2);font-family:inherit}
+.ab-chip-none{background:var(--surface2);color:var(--text3)}
+.ab-ctrls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.ab-ctrls label{display:block;font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.ab-ctrls .form-input{padding:7px 9px;font-size:13px}
+.ab-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:12px}
+.ab-kpis .am-metric{padding:8px 9px}
+.ab-kpis .am-metric .val{font-size:13.5px}
+.ab-wrap{overflow-x:auto;margin-bottom:10px}
+.ab-pnl{width:100%;border-collapse:collapse;font-size:13px}
+.ab-pnl td{padding:6px 4px;border-bottom:1px solid var(--border);vertical-align:top}
+.ab-pnl td:last-child{text-align:right;font-family:'DM Mono',monospace;white-space:nowrap}
+.ab-pnl td.pos{color:var(--green)}.ab-pnl td.neg{color:var(--red)}
+.ab-pnl tr.ab-grp td{font-weight:600;background:var(--surface2)}
+.ab-pnl tr.ab-sub td:first-child{padding-left:16px;color:var(--text2)}
+.ab-pnl tr.ab-sub td:last-child{color:var(--text2)}
+.ab-pnl tr.ab-net td{font-weight:700;font-size:14px;border-top:2px solid var(--text3);border-bottom:none}
+.ab-miss{color:var(--amber)}
+.ab-6m{width:100%;border-collapse:collapse;font-size:12px;min-width:460px}
+.ab-6m th{font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--text3);font-weight:600;text-align:right;padding:5px 4px;border-bottom:1px solid var(--border)}
+.ab-6m th:first-child,.ab-6m td:first-child{text-align:left}
+.ab-6m td{padding:6px 4px;border-bottom:1px solid var(--border);text-align:right;font-family:'DM Mono',monospace;white-space:nowrap}
+.ab-6m td:first-child{font-family:inherit}
+.ab-6m td.pos{color:var(--green)}.ab-6m td.neg{color:var(--red)}
+.ab-6m tr.ab-cur td{background:var(--primary-bg)}
+.ab-6m tr.ab-net td{font-weight:700}
+.ab-link{background:none;border:none;color:var(--primary);cursor:pointer;font-family:inherit;font-size:12px;padding:0;font-weight:600}
+.ab-close{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 6px;padding:10px 12px;background:var(--surface2);border-radius:10px}
+.ab-close-info{font-size:12px;color:var(--text2)}
+.ab-close-info b{font-family:'DM Mono',monospace}
+.ab-close-acts{display:flex;gap:6px;flex-wrap:wrap}
+.ab-close-acts .btn-primary,.ab-close-acts .btn-secondary{font-size:12.5px;padding:8px 12px}
+.ab-diff{color:var(--amber);font-weight:600}
+.ab-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.ab-sec-head .es-sec-t{margin:0}
+.ab-sec-head .fixed-edit-btn{padding:4px 10px;font-size:11.5px}
+.ab-tot{display:flex;justify-content:space-between;font-size:12.5px;padding:7px 4px;color:var(--text2)}
+.ab-tot b{font-family:'DM Mono',monospace}.ab-tot b.pos{color:var(--green)}.ab-tot b.neg{color:var(--red)}
+.ab-auto{color:var(--text2)}.ab-auto>span:first-child{font-size:10px;text-transform:uppercase;color:var(--text3)}
+.ab-tag{font-size:10px;background:var(--primary-bg);color:var(--primary-dark);border-radius:999px;padding:1px 7px;font-weight:600}
+.ab-julian{margin-top:14px;padding:12px;border:1px solid var(--border);border-radius:10px}
+.ab-julian .af-del{background:none;border:none;cursor:pointer;color:var(--text3);font-size:12px;padding:0 2px}
+.es-row .af-del{background:none;border:none;cursor:pointer;color:var(--text3);font-size:13px;padding:2px 3px}
+.ab-form{background:var(--surface2);border-radius:10px;padding:12px;margin:8px 0 10px}
+.ab-form-t{font-size:12px;font-weight:700;margin-bottom:8px}
+.ab-form-acts{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ab-form-acts .btn-primary,.ab-form-acts .btn-secondary{font-size:13px;padding:8px 14px}
+.ab-err{color:var(--red);font-size:12px;margin-right:auto}
+.ab-check{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.ab-ck{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;border:1px solid var(--border)}
+.ab-ck .fixed-edit-btn{padding:4px 9px;font-size:11.5px;white-space:nowrap}
+.ab-ck-n{font-size:13px;font-weight:600}.ab-ck-s{font-size:11px;margin-top:1px}
+.ab-ck.ok{background:var(--green-bg);border-color:#cfe7da}.ab-ck.ok .ab-ck-n,.ab-ck.ok .ab-ck-s{color:var(--green)}
+.ab-ck.pend{background:var(--amber-bg);border-color:#f0dcb4}.ab-ck.pend .ab-ck-n,.ab-ck.pend .ab-ck-s{color:var(--amber)}
+.ab-ck.miss{background:var(--red-bg);border-color:#f2cdc8}.ab-ck.miss .ab-ck-n,.ab-ck.miss .ab-ck-s{color:var(--red)}
+@media(max-width:640px){.ab-kpis{grid-template-columns:repeat(2,1fr)}.ab-kpis .am-metric:nth-child(5){grid-column:1/-1}.ab-check{grid-template-columns:1fr}.ab-close-acts{width:100%}.ab-close-acts .btn-primary{flex:1}}
+
 /* ── Saldo con Estefanía (Gastos Fijos) ── */
 .es-bal{font-size:20px;font-weight:700;margin:2px 0 6px;line-height:1.25}
 .es-bal.pos{color:var(--green)}.es-bal.neg{color:var(--red)}.es-bal.zero{color:var(--text2)}
@@ -1299,6 +1362,7 @@ main{max-width:1100px;margin:0 auto;padding:1.75rem 1.5rem;}
       <div class="modal-body">
         <div class="am-metrics" id="amMetrics"></div>
         <div id="amAlert"></div>
+        <div id="amAirbnb" style="display:none;"></div>
         <div class="am-add am-add-top" id="amPotsForm" style="display:none;">
           <div class="am-add-title">Nuevo Pot</div>
           <div class="pot-form-grid">
@@ -1507,7 +1571,7 @@ const NW_GROUPS=[
   {key:'inversiones',title:'Inversiones',items:['Binance','eToro','StoneX'],color:'#5E72EB',side:'asset',sheetTotalKey:'Crypto, acciones y bonos'},
   {key:'inmuebles',title:'Real Estate',items:['Inmueble - Depto Libertador','Grupo Zeta'],color:'#1F2F98',side:'asset',sheetTotalKey:'Inmuebles - Total'},
   {key:'participaciones',title:'Participaciones y préstamos',items:['Littio (Equity)','GreenLat','Littio (Pots)','Préstamo QUEM (Walter y Mati)'],color:'#FDC094',side:'asset',sheetTotalKey:'Participación/Préstamos'},
-  {key:'pasivos',title:'Pasivos',items:['Provisión GreenLat','Provisión Alquiler'],color:'#c0392b',side:'liability',sheetTotalKey:'Pasivos'}
+  {key:'pasivos',title:'Pasivos',items:['Provisión GreenLat','Provisión Alquiler','Deuda Julián'],color:'#c0392b',side:'liability',sheetTotalKey:'Pasivos'}
 ];
 const NW_CUTOFF='2026-05-01';
 let nwChartRange='last12';
@@ -1520,6 +1584,9 @@ let littioPots=[]; // littio_pots: plazos fijos de Littio (capital, plazo, tasa,
 let homePins=[];  // home_pins: recordatorios sueltos que viven en la card del mes en curso hasta marcarlos listos
 const LITTIO_POTS='Littio (Pots)';
 const DEPTO_ASSET='Inmueble - Depto Libertador'; // gastos del Depto: fixed_expenses con asset_name=DEPTO (espejo, no gasto personal)
+let airbnb={missing:false,err:null,months:[],items:[]}; // airbnb_months + airbnb_items (P&L del Airbnb del Depto)
+let abTab='pnl',abMonth=null,abForm=null,abBusy=false;
+const JULIAN_DEBT='Deuda Julián'; // pasivo auto: saldo con Julián (administrador del Airbnb)
 const DEPTO_ITEMS=['Expensas','Edenor','Internet','ABL']; // recordatorios fijos del Depto (siempre presentes cada mes)
 let deptoEditMode=false,deptoGrpOpen=true;
 let mbRows=[]; // monthly_balance manual entries (post-cutoff Sueldo, Comms+Exp, Passive, Alquiler)
@@ -1739,7 +1806,7 @@ async function loadData(){
   setStatus('Cargando...','loading');
   try{
    sheetSnapshots=await fetchSheetSnapshots();
-   const[varVals,balVals,nwVals,sbExpenses,sbNw,sbFixed,sbMb,sbCb,sbSubs,sbIncome,sbFlows,sbPots,sbPins,sbEstef]=await Promise.all([
+   const[varVals,balVals,nwVals,sbExpenses,sbNw,sbFixed,sbMb,sbCb,sbSubs,sbIncome,sbFlows,sbPots,sbPins,sbEstef,sbAirbnb]=await Promise.all([
       fetchSheet('Variables!A:D'),
       fetchSheet("'Income and Expending'!A:BZ"),
       fetchSheet("'Net Worth'!A:BZ"),
@@ -1753,11 +1820,14 @@ async function loadData(){
       fetchAssetFlows(),
       fetchLittioPots(),
       fetchHomePins(),
-      fetchEstefania()
+      fetchEstefania(),
+      fetchAirbnb()
     ]);
     sbNwRows=sbNw;
     homePins=sbPins;
     estef=sbEstef;
+    airbnb=sbAirbnb;
+    try{await abSyncJulianDebt();}catch(e){console.warn('abSyncJulianDebt:',e);}
     assetFlows=sbFlows;
     littioPots=sbPots;
     fixedRows=sbFixed;
@@ -4211,6 +4281,7 @@ function renderNetWorth(k){
   const NW_KEEP_GROUPS=['inmuebles','participaciones','pasivos']; // Activos líquidos e Inversiones cambian todos los meses: se cargan a mano, sin sugerencia
   const suggestFor=(item,pv,gkey)=>{
     if(!NW_KEEP_GROUPS.includes(gkey))return null;
+    if(item===JULIAN_DEBT&&abOk())return{val:abR2(Math.max(0,abJulian().bal)),lbl:'auto',hint:'saldo con Julián (Airbnb)',warn:false};
     if(item==='Provisión Alquiler'){
       const step=1800,max=10800;
       if(pv>=max)return{val:step,lbl:'reiniciar',hint:'pagaste el semestre → arranca en 1.800',warn:false};
@@ -5304,6 +5375,419 @@ function renderPotsPanel(){
   cont.querySelectorAll('.pot-renew').forEach(b=>b.onclick=()=>renewPot(b.dataset.id));
   cont.querySelectorAll('.pot-retire').forEach(b=>b.onclick=()=>retirePot(b.dataset.id));
 }
+// ── AIRBNB · DEPTO LIBERTADOR (P&L mensual + cuenta con Julián) ──
+// airbnb_months: TC y % de comisión por mes de estadía. airbnb_items: cobros Wise, limpiezas, extras y pagos a Julián.
+// Los servicios del depto NO se duplican: se leen en vivo de fixed_expenses (asset_name = DEPTO_ASSET).
+const AB_INCOME_TYPES=['wise_payout','other_income'],AB_OPS_TYPES=['cleaning','julian_extra'];
+const AB_TYPE_LBL={wise_payout:'Cobro Wise',other_income:'Otro ingreso',cleaning:'Limpieza',julian_extra:'Extra Julián',julian_payment:'Pago a Julián',julian_opening_balance:'Saldo inicial Julián'};
+const AB_SERVICES=[{item:'Expensas',lbl:'Expensas'},{item:'Internet',lbl:'Internet'},{item:'Edenor',lbl:'Edenor / Luz'},{item:'ABL',lbl:'ABL'}];
+const abNum=v=>parseFloat(v)||0;
+const abR2=v=>Math.round(v*100)/100;
+const abUsd=v=>(v<-0.004?'−':'')+'US$ '+Math.abs(v).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const abArs=v=>'ARS $'+Math.abs(v).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const abCls=v=>v>0.004?'pos':v<-0.004?'neg':'';
+const abKeyOf=d=>String(d||'').slice(0,7);
+const abNowKey=()=>abKeyOf(estefToday());
+const abShiftKey=(k,n)=>{const[y,m]=k.split('-').map(Number);const d=new Date(y,m-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');};
+const abValidKey=k=>/^\d{4}-(0[1-9]|1[0-2])$/.test(String(k||''));
+async function fetchAirbnb(){
+  try{
+    const[a,b]=await Promise.all([
+      sb.from('airbnb_months').select('*').order('month_year',{ascending:true}),
+      sb.from('airbnb_items').select('*').order('date',{ascending:true})
+    ]);
+    const er=a.error||b.error;
+    if(er){console.warn('airbnb fetch (¿falta airbnb-libertador.sql?):',er.message);return{missing:estefMissingErr(er),err:er.message,months:[],items:[]};}
+    return{missing:false,err:null,months:a.data||[],items:b.data||[]};
+  }catch(e){return{missing:false,err:e.message,months:[],items:[]};}
+}
+function abOk(){return !!(airbnb&&!airbnb.missing&&!airbnb.err);}
+function abMonthRow(k){return (airbnb.months||[]).find(m=>m.month_year===k)||null;}
+function abFx(k){ // TC del mes; si el mes no está abierto, el del último mes anterior
+  const r=abMonthRow(k);if(r&&abNum(r.fx_rate)>0)return abNum(r.fx_rate);
+  const prev=(airbnb.months||[]).filter(m=>m.month_year<k&&abNum(m.fx_rate)>0).pop();
+  return prev?abNum(prev.fx_rate):null;
+}
+function abPct(k){const r=abMonthRow(k);return r?abNum(r.commission_pct):20;}
+function abItemUsd(it,fx){return it.currency==='ARS'?(fx?abNum(it.amount)/fx:0):abNum(it.amount);}
+function abItems(k,types){return (airbnb.items||[]).filter(i=>i.month_year===k&&(!types||types.includes(i.item_type)));}
+function abPnl(k){
+  const fx=abFx(k),pct=abPct(k);
+  const sumT=t=>abItems(k,[t]).reduce((s,i)=>s+abItemUsd(i,fx),0);
+  const wise=sumT('wise_payout'),other=sumT('other_income'),gross=wise+other;
+  const commission=wise*pct/100,cleaning=sumT('cleaning'),extras=sumT('julian_extra');
+  const ops=commission+cleaning+extras;
+  const svc=deptoExpensesForMonth(k).map(r=>({row:r,name:r.item_name,usd:r.currency==='USD'?abNum(r.amount):(fx?abNum(r.amount)/fx:abNum(r.amount_usd))}));
+  const svcTot=svc.reduce((s,x)=>s+x.usd,0);
+  const egresos=ops+svcTot,net=gross-egresos;
+  return{k,fx,pct,wise,other,gross,commission,cleaning,extras,ops,svc,svcTot,egresos,net,margin:gross>0?net/gross*100:null,hasData:Math.abs(gross)+ops+svcTot>0};
+}
+// Saldo con Julián: saldo inicial + (comisión + limpiezas + extras) de los meses posteriores − pagos posteriores
+function abJulian(){
+  const items=airbnb.items||[];
+  const ob=items.filter(i=>i.item_type==='julian_opening_balance').sort((a,b)=>a.month_year<b.month_year?-1:a.month_year>b.month_year?1:0).pop()||null;
+  const startK=ob?ob.month_year:'';
+  const openDate=ob?(ob.date||homeLastDay(ob.month_year)):'';
+  const opening=ob?abItemUsd(ob,abFx(ob.month_year)):0;
+  const ks=[...new Set(items.filter(i=>(i.item_type==='wise_payout'||AB_OPS_TYPES.includes(i.item_type))&&i.month_year>startK).map(i=>i.month_year))].sort();
+  const rows=ks.map(k=>{const p=abPnl(k);return{k,commission:p.commission,cleaning:p.cleaning,extras:p.extras,total:p.ops};}).filter(r=>Math.abs(r.total)>0.004);
+  const payments=items.filter(i=>i.item_type==='julian_payment'&&(!openDate||String(i.date||homeLastDay(i.month_year))>openDate))
+    .sort((a,b)=>String(a.date||'')<String(b.date||'')?-1:1);
+  const paid=payments.reduce((s,i)=>s+abItemUsd(i,abFx(i.month_year)),0);
+  const charges=rows.reduce((s,r)=>s+r.total,0);
+  return{ob,opening,rows,charges,payments,paid,bal:abR2(opening+charges-paid)};
+}
+// Pasivo "Deuda Julián" en el snapshot del mes actual (mismo patrón que Littio Pots). Llamado desde loadData.
+async function abSyncJulianDebt(){
+  if(!abOk())return;
+  const bal=Math.max(0,abJulian().bal);
+  const iso=abNowKey()+'-01';
+  const row=(sbNwRows||[]).find(r=>String(r.month_year).slice(0,10)===iso&&r.item_name===JULIAN_DEBT);
+  if(!row&&bal<0.005)return;
+  if(row&&Math.abs(abNum(row.amount_usd)-bal)<0.005)return;
+  try{
+    const{error}=await sb.from('net_worth_balances').upsert([{month_year:iso,item_name:JULIAN_DEBT,category:'pasivos',amount_usd:bal}],{onConflict:'month_year,item_name'});
+    if(error)throw error;
+    if(row)row.amount_usd=bal;else sbNwRows.push({month_year:iso,item_name:JULIAN_DEBT,category:'pasivos',amount_usd:bal});
+  }catch(e){console.warn('sync Deuda Julián:',e.message||e);}
+}
+function abIncomeEntries(k){return (incomeRows||[]).filter(r=>r.category==='Passive Income'&&r.subcategory==='Airbnb'&&String(r.date).slice(0,7)===k);}
+function abDefaultMonth(){const open=(airbnb.months||[]).filter(m=>m.status==='open').map(m=>m.month_year).sort();return open.length?open[open.length-1]:abNowKey();}
+function abDefaultDate(k){const now=abNowKey();return (k===now||abShiftKey(k,1)===now)?estefToday():homeLastDay(k);}
+
+// ── render ──
+function renderAirbnbPanel(){
+  const el=document.getElementById('amAirbnb');if(!el)return;
+  if(airbnb.missing){el.innerHTML='<div class="am-alert warn">Falta correr <b>airbnb-libertador.sql</b> en Supabase para ver el P&amp;L del Airbnb.</div>';el.onclick=null;el.onchange=null;return;}
+  if(airbnb.err){el.innerHTML='<div class="am-alert warn">No pude leer los datos del Airbnb: '+estefEsc(airbnb.err)+'</div>';el.onclick=null;el.onchange=null;return;}
+  if(!abValidKey(abMonth))abMonth=abDefaultMonth();
+  const k=abMonth,mr=abMonthRow(k);
+  const st=mr?(mr.status==='closed'?'<span class="es-chip ok">Cerrado</span>':'<span class="es-chip pend">Abierto</span>'):'<span class="es-chip ab-chip-none">Sin abrir</span>';
+  let h='<div class="ab-tabs">'
+    +[['pnl','P&amp;L mensual'],['julian','Cobros y Julián'],['svc','Servicios y ABL']].map(t=>'<button class="ab-tab'+(abTab===t[0]?' active':'')+'" data-ab="tab" data-t="'+t[0]+'">'+t[1]+'</button>').join('')
+    +'</div>';
+  h+='<div class="ab-monthbar"><button class="ab-nav" data-ab="prev" title="Mes anterior">‹</button><input type="month" id="abMonthSel" class="form-input" value="'+k+'"><button class="ab-nav" data-ab="next" title="Mes siguiente">›</button>'+st+'</div>';
+  if(abTab==='pnl')h+=abPnlHtml(k);
+  else if(abTab==='julian')h+=abJulianHtml(k);
+  else h+=abSvcHtml(k);
+  el.innerHTML=h;
+  el.onclick=abOnClick;
+  el.onchange=abOnChange;
+  const f=document.getElementById('abFormBox');if(f)setTimeout(()=>{try{f.scrollIntoView({block:'nearest'});}catch(e){}},30);
+}
+function abKpi(lbl,val,cls){return '<div class="am-metric"><div class="lbl">'+lbl+'</div><div class="val '+(cls||'')+'">'+val+'</div></div>';}
+function abLine(lbl,val,o){o=o||{};return '<tr class="'+(o.cls||'')+'"><td>'+lbl+(o.sub?'<span class="es-small">'+o.sub+'</span>':'')+'</td><td class="'+(o.vcls||'')+'">'+val+'</td></tr>';}
+function abPnlHtml(k){
+  const mr=abMonthRow(k),p=abPnl(k);
+  const fxVal=mr?abNum(mr.fx_rate):'',fxPh=p.fx?String(p.fx):'TC';
+  let h='<div class="ab-ctrls"><div><label>TC del mes (ARS por USD)</label><input type="number" step="0.01" id="abFx" class="form-input" value="'+fxVal+'" placeholder="'+fxPh+'"></div>'
+    +'<div><label>Comisión Julián %</label><input type="number" step="0.1" id="abPct" class="form-input" value="'+(mr?abNum(mr.commission_pct):20)+'"></div></div>';
+  if(!mr)h+='<div class="es-hint" style="margin:-4px 0 10px;">'+mnName(k)+' todavía no está abierto: poné el TC y se crea'+(p.fx?' (por ahora se usa el de '+mnName((airbnb.months||[]).filter(m=>m.month_year<k).pop().month_year)+': '+p.fx+')':'')+'.</div>';
+  const val=(assetMetrics(DEPTO_ASSET)||{}).curVal;
+  const yld=(val>0&&p.hasData)?p.net*12/val*100:null;
+  h+='<div class="ab-kpis">'
+    +abKpi('Ingresos brutos',abUsd(p.gross),p.gross>0?'pos':'')
+    +abKpi('Egresos totales',abUsd(-p.egresos),p.egresos>0?'neg':'')
+    +abKpi('Neto',abUsd(p.net),abCls(p.net))
+    +abKpi('Margen',p.margin!=null?Math.round(p.margin)+'%':'—',p.margin!=null?abCls(p.margin):'')
+    +abKpi('Yield anual real',yld!=null?yld.toFixed(1)+'%':'—',yld!=null?abCls(yld):'')
+    +'</div>';
+  if(val>0)h+='<div class="es-hint" style="margin:-6px 0 10px;">Yield = neto del mes × 12 sobre la valuación actual del depto ('+fmtUSD0(val)+').</div>';
+  const nW=abItems(k,['wise_payout']).length,nO=abItems(k,['other_income']).length,nC=abItems(k,['cleaning']).length,nE=abItems(k,['julian_extra']).length;
+  const cnt=n=>n?n+(n===1?' ítem':' ítems'):'sin cargar';
+  let t='<div class="ab-wrap"><table class="ab-pnl"><tbody>';
+  t+=abLine('Ingresos brutos',abUsd(p.gross),{cls:'ab-grp',vcls:abCls(p.gross)});
+  t+=abLine('Cobros Wise',abUsd(p.wise),{cls:'ab-sub',sub:cnt(nW)});
+  if(nO||p.other)t+=abLine('Otros ingresos',abUsd(p.other),{cls:'ab-sub',sub:cnt(nO)});
+  t+=abLine('Egresos de operación (Julián)',abUsd(-p.ops),{cls:'ab-grp',vcls:p.ops>0?'neg':''});
+  t+=abLine('Comisión Julián',abUsd(-p.commission),{cls:'ab-sub',sub:(+p.pct)+'% de los cobros Wise'});
+  t+=abLine('Limpieza',abUsd(-p.cleaning),{cls:'ab-sub',sub:cnt(nC)});
+  t+=abLine('Extras Julián',abUsd(-p.extras),{cls:'ab-sub',sub:cnt(nE)});
+  t+=abLine('Servicios e impuestos del depto',abUsd(-p.svcTot),{cls:'ab-grp',vcls:p.svcTot>0?'neg':''});
+  const names=AB_SERVICES.map(s=>s.item).concat(p.svc.map(s=>s.name).filter(n=>!AB_SERVICES.some(s=>s.item===n)));
+  names.forEach(n=>{
+    const s=p.svc.find(x=>x.name===n),lbl=(AB_SERVICES.find(x=>x.item===n)||{lbl:n}).lbl;
+    if(!s){t+=abLine(lbl,'—',{cls:'ab-sub',sub:'<span class="ab-miss">sin cargar en Gastos Fijos</span>'});return;}
+    const r=s.row;
+    t+=abLine(lbl,abUsd(-s.usd),{cls:'ab-sub',sub:r.currency==='USD'?'USD':abArs(abNum(r.amount))+(p.fx?' / '+p.fx:'')});
+  });
+  t+=abLine('Resultado neto',abUsd(p.net),{cls:'ab-net',vcls:abCls(p.net)});
+  t+='</tbody></table></div>';
+  h+=t;
+  // Cierre + sincronización con Passive Income
+  const ex=abIncomeEntries(k),exTot=ex.reduce((s,r)=>s+abNum(r.amount_usd),0);
+  const closed=mr&&mr.status==='closed';
+  h+='<div class="ab-close">';
+  h+='<div class="ab-close-info">En Passive Income (Airbnb): <b>'+(ex.length?abUsd(exTot):'nada cargado')+'</b>';
+  if(ex.length&&Math.abs(exTot-abR2(p.net))>0.009)h+=' <span class="ab-diff">≠ neto calculado</span>';
+  h+='</div><div class="ab-close-acts">';
+  h+='<button class="btn-primary" data-ab="close">'+(closed?'Volver a sincronizar con Passive Income':'Cerrar mes y sincronizar con Passive Income')+'</button>';
+  if(closed)h+='<button class="btn-secondary" data-ab="reopen">Reabrir mes</button>';
+  h+='</div></div>';
+  if(closed)h+='<div class="es-hint">Mes cerrado: si cambiás cobros o gastos, volvé a sincronizar para actualizar Passive Income.</div>';
+  // Últimos 6 meses
+  const ks=[];for(let i=5;i>=0;i--)ks.push(abShiftKey(k,-i));
+  let c='<div class="es-sec-t">Últimos 6 meses</div><div class="ab-wrap"><table class="ab-6m"><thead><tr><th>Mes</th><th>Bruto</th><th>Egresos</th><th>Neto</th><th>En Passive Income</th></tr></thead><tbody>';
+  ks.forEach(mk=>{
+    const q=abPnl(mk),ie=abIncomeEntries(mk),ieTot=ie.reduce((s,r)=>s+abNum(r.amount_usd),0);
+    const has=abItems(mk).length>0; // sin cobros/gastos cargados en la app no hay P&L real (solo servicios)
+    c+='<tr'+(mk===k?' class="ab-cur"':'')+'><td><button class="ab-link" data-ab="goMonth" data-k="'+mk+'">'+mnShort(mk)+'</button></td>'
+      +(has?'<td class="'+(q.gross>0?'pos':'')+'">'+abUsd(q.gross)+'</td><td class="'+(q.egresos>0?'neg':'')+'">'+abUsd(-q.egresos)+'</td><td class="'+abCls(q.net)+'">'+abUsd(q.net)+'</td>':'<td>—</td><td'+(q.svcTot>0?' title="solo servicios del depto"':'')+'>'+(q.svcTot>0?abUsd(-q.svcTot)+'*':'—')+'</td><td>—</td>')
+      +'<td>'+(ie.length?abUsd(ieTot):'—')+'</td></tr>';
+  });
+  c+='</tbody></table></div><div class="es-hint">* Meses sin cobros cargados en la app: solo se ven los servicios del depto. El neto real de esos meses es el de Passive Income.</div>';
+  h+=c;
+  return h;
+}
+function abItemRow(i,fx){
+  const usd=abItemUsd(i,fx);
+  const credited=i.date&&abKeyOf(i.date)!==i.month_year?'<span class="es-small">acreditado '+estefDay(i.date)+' · atribuido a '+mnShort(i.month_year)+'</span>':'';
+  const amt=i.currency==='ARS'?abArs(abNum(i.amount))+'<span class="es-small">≈ '+abUsd(usd)+'</span>':abUsd(abNum(i.amount));
+  const tag=(i.item_type==='other_income'||i.item_type==='julian_extra')?'<span class="ab-tag">'+AB_TYPE_LBL[i.item_type]+'</span> ':'';
+  return '<div class="es-row"><span>'+(i.date?estefDay(i.date):'—')+'</span><span>'+tag+estefEsc(i.description)+credited+(i.notes?'<span class="es-small">'+estefEsc(i.notes)+'</span>':'')+'</span><span class="es-amt">'+amt+'</span><span style="text-align:right;white-space:nowrap;"><button class="af-del" data-ab="edit" data-id="'+i.id+'" title="Editar">✏</button><button class="af-del" data-ab="del" data-id="'+i.id+'" title="Borrar">🗑</button></span></div>';
+}
+function abJulianHtml(k){
+  const fx=abFx(k),p=abPnl(k);
+  let h='';
+  // Cobros del mes
+  const inc=abItems(k,AB_INCOME_TYPES);
+  h+='<div class="ab-sec-head"><div class="es-sec-t">Cobros de '+mnName(k)+'</div><button class="fixed-edit-btn" data-ab="new" data-kind="income">+ Cobro</button></div>';
+  if(abForm&&abForm.kind==='income')h+=abFormHtml(k);
+  h+=inc.length?inc.map(i=>abItemRow(i,fx)).join(''):'<div class="es-empty">Sin cobros cargados para este mes.</div>';
+  if(inc.length)h+='<div class="ab-tot"><span>Total cobros</span><b class="pos">'+abUsd(p.gross)+'</b></div>';
+  // Gastos de operación
+  const ops=abItems(k,AB_OPS_TYPES);
+  h+='<div class="ab-sec-head"><div class="es-sec-t">Gastos de operación (Julián)</div><button class="fixed-edit-btn" data-ab="new" data-kind="ops">+ Gasto</button></div>';
+  if(abForm&&abForm.kind==='ops')h+=abFormHtml(k);
+  h+='<div class="es-row ab-auto"><span>auto</span><span>Comisión Julián<span class="es-small">'+(+p.pct)+'% de '+abUsd(p.wise)+' cobrados por Wise</span></span><span class="es-amt">'+abUsd(p.commission)+'</span><span></span></div>';
+  h+=ops.length?ops.map(i=>abItemRow(i,fx)).join(''):'<div class="es-empty">Sin limpiezas ni extras cargados.</div>';
+  h+='<div class="ab-tot"><span>Total a rendir a Julián del mes</span><b class="neg">'+abUsd(p.ops)+'</b></div>';
+  // Saldo con Julián
+  const J=abJulian();
+  const lbl=J.bal>0.004?'Le debés a Julián':J.bal<-0.004?'Julián te debe':'Saldado con Julián';
+  h+='<div class="ab-julian"><div class="ab-sec-head"><div class="es-sec-t" style="margin-top:0;">Saldo con Julián</div><button class="fixed-edit-btn" data-ab="new" data-kind="payment">+ Registrar pago a Julián</button></div>';
+  h+='<div class="es-bal '+(J.bal>0.004?'neg':J.bal<-0.004?'pos':'zero')+'">'+lbl+': '+abUsd(Math.abs(J.bal))+'</div>';
+  h+='<div class="es-hint" style="margin-bottom:8px;">'+(J.bal>0.004?'Aparece en Patrimonio Neto → Pasivos como "Deuda Julián".':'Deuda Julián en Pasivos: US$ 0.')+'</div>';
+  if(abForm&&abForm.kind==='payment')h+=abFormHtml(k);
+  h+='<div class="ab-wrap"><table class="ab-pnl"><tbody>';
+  if(J.ob)h+=abLine('Saldo inicial','+'+abUsd(J.opening),{sub:'al cierre de '+mnName(J.ob.month_year).toLowerCase()});
+  J.rows.forEach(r=>{h+=abLine('Rendición '+mnName(r.k).toLowerCase(),'+'+abUsd(r.total),{sub:'comisión '+abUsd(r.commission)+' · limpieza '+abUsd(r.cleaning)+' · extras '+abUsd(r.extras)});});
+  J.payments.forEach(i=>{h+='<tr><td>'+estefEsc(i.description)+'<span class="es-small">'+(i.date?estefDay(i.date):mnShort(i.month_year))+(i.notes?' · '+estefEsc(i.notes):'')+'</span></td><td class="pos">−'+abUsd(abItemUsd(i,abFx(i.month_year)))+' <button class="af-del" data-ab="edit" data-id="'+i.id+'" title="Editar">✏</button><button class="af-del" data-ab="del" data-id="'+i.id+'" title="Borrar">🗑</button></td></tr>';});
+  h+=abLine('Saldo actual',abUsd(J.bal),{cls:'ab-net',vcls:J.bal>0.004?'neg':J.bal<-0.004?'pos':''});
+  h+='</tbody></table></div></div>';
+  return h;
+}
+function abSvcHtml(k){
+  const p=abPnl(k),rows=deptoExpensesForMonth(k);
+  let h='<div class="es-hint" style="margin-bottom:8px;">Espejo en vivo de Gastos Fijos → Depto Libertador. No se duplica: lo que cargás acá se guarda en Gastos Fijos.</div>';
+  h+='<div class="ab-check">';
+  AB_SERVICES.forEach(s=>{
+    const r=rows.find(x=>x.item_name===s.item);
+    let cls,txt,btn='';
+    if(!r||!(abNum(r.amount)>0)){cls='miss';txt='Falta cargar';btn='<button class="fixed-edit-btn" data-ab="svc" data-item="'+s.item+'">Cargar</button>';}
+    else if(!r.paid_date){cls='pend';txt='Cargado · sin pagar';btn='<button class="fixed-edit-btn" data-ab="paid" data-id="'+r.id+'">Marcar pagado</button>';}
+    else{cls='ok';txt='Pagado '+estefDay(r.paid_date);}
+    h+='<div class="ab-ck '+cls+'"><div><div class="ab-ck-n">'+(cls==='ok'?'✓ ':cls==='pend'?'⏳ ':'⚠ ')+s.lbl+'</div><div class="ab-ck-s">'+txt+'</div></div>'+btn+'</div>';
+  });
+  h+='</div>';
+  if(abForm&&abForm.kind==='service')h+=abFormHtml(k);
+  h+='<div class="es-sec-t">Cargado en '+mnName(k)+'</div>';
+  if(!rows.length)h+='<div class="es-empty">No hay servicios del depto cargados en este mes.</div>';
+  else{
+    h+='<div class="ab-wrap"><table class="ab-6m"><thead><tr><th>Ítem</th><th>Monto</th><th>USD (TC mes)</th><th>Vence</th><th>Pagado</th></tr></thead><tbody>';
+    rows.forEach(r=>{const s=p.svc.find(x=>x.row.id===r.id);h+='<tr><td>'+estefEsc((AB_SERVICES.find(x=>x.item===r.item_name)||{lbl:r.item_name}).lbl)+'</td><td>'+(r.currency==='USD'?abUsd(abNum(r.amount)):abArs(abNum(r.amount)))+'</td><td>'+abUsd(s?s.usd:0)+'</td><td>'+(r.due_date?estefDay(r.due_date):'—')+'</td><td>'+(r.paid_date?'<span class="es-chip ok">'+estefDay(r.paid_date)+'</span>':'<span class="es-chip pend">pendiente</span>')+'</td></tr>';});
+    h+='<tr class="ab-net"><td>Total</td><td></td><td>'+abUsd(p.svcTot)+'</td><td></td><td></td></tr></tbody></table></div>';
+  }
+  return h;
+}
+function abFormHtml(k){
+  const f=abForm;if(!f)return'';
+  const it=f.id?(airbnb.items||[]).find(i=>i.id===f.id):null;
+  const v=(x,d)=>estefEsc(it?(it[x]==null?'':it[x]):(d==null?'':d));
+  const act='<div class="ab-form-acts"><span id="abErr" class="ab-err"></span><button class="btn-secondary" data-ab="cancel">Cancelar</button><button class="btn-primary" data-ab="'+(f.kind==='service'?'svcsave':'save')+'">'+(f.id?'Guardar cambios':'Guardar')+'</button></div>';
+  if(f.kind==='service'){
+    const lbl=(AB_SERVICES.find(x=>x.item===f.item)||{lbl:f.item}).lbl;
+    return '<div class="ab-form" id="abFormBox"><div class="ab-form-t">Cargar '+estefEsc(lbl)+' · '+mnName(k)+'</div><div class="es-grid">'
+      +'<div><label>Monto</label><input type="number" step="0.01" id="abAmt" class="form-input"></div>'
+      +'<div><label>Moneda</label><select id="abCur" class="form-input"><option>ARS</option><option>USD</option></select></div>'
+      +'<div><label>Vence</label><input type="date" id="abDue" class="form-input"></div>'
+      +'<div><label>&nbsp;</label><label class="es-check"><input type="checkbox" id="abPaid"> Ya está pagado</label></div>'
+      +'</div>'+act+'</div>';
+  }
+  const kind=f.kind;
+  if(kind==='payment'){
+    return '<div class="ab-form" id="abFormBox"><div class="ab-form-t">'+(f.id?'Editar pago a Julián':'Registrar pago a Julián')+'</div><div class="es-grid">'
+      +'<div><label>Fecha</label><input type="date" id="abDate" class="form-input" value="'+v('date',estefToday())+'"></div>'
+      +'<div><label>Monto USD</label><input type="number" step="0.01" id="abAmt" class="form-input" value="'+v('amount','')+'" placeholder="'+(abJulian().bal>0?abR2(abJulian().bal):'')+'"></div>'
+      +'<div style="grid-column:1/-1"><label>Descripción</label><input type="text" id="abDesc" class="form-input" value="'+v('description','Pago a Julián (Wise)')+'"></div>'
+      +'<div style="grid-column:1/-1"><label>Notas</label><input type="text" id="abNotes" class="form-input" value="'+v('notes','')+'"></div>'
+      +'</div>'+act+'</div>';
+  }
+  const types=kind==='income'?AB_INCOME_TYPES:AB_OPS_TYPES;
+  const curType=it?it.item_type:types[0],curCur=it?it.currency:(kind==='income'?'USD':'ARS');
+  return '<div class="ab-form" id="abFormBox"><div class="ab-form-t">'+(f.id?'Editar':'Nuevo')+' '+(kind==='income'?'cobro':'gasto de operación')+'</div><div class="es-grid">'
+    +'<div><label>Tipo</label><select id="abType" class="form-input">'+types.map(t=>'<option value="'+t+'"'+(t===curType?' selected':'')+'>'+AB_TYPE_LBL[t]+'</option>').join('')+'</select></div>'
+    +'<div><label>'+(kind==='income'?'Fecha acreditación':'Fecha')+'</label><input type="date" id="abDate" class="form-input" value="'+v('date',abDefaultDate(k))+'"></div>'
+    +'<div><label>Mes atribuido (estadía)</label><input type="month" id="abMk" class="form-input" value="'+v('month_year',k)+'"></div>'
+    +'<div style="grid-column:1/-1"><label>'+(kind==='income'?'Huésped / descripción':'Descripción')+'</label><input type="text" id="abDesc" class="form-input" value="'+v('description','')+'" placeholder="'+(kind==='income'?'ej. Reserva Juan Pérez 3 noches':'ej. Limpieza salida 14/12')+'"></div>'
+    +'<div><label>Monto</label><input type="number" step="0.01" id="abAmt" class="form-input" value="'+v('amount','')+'"></div>'
+    +'<div><label>Moneda</label><select id="abCur" class="form-input"><option'+(curCur==='USD'?' selected':'')+'>USD</option><option'+(curCur==='ARS'?' selected':'')+'>ARS</option></select></div>'
+    +'<div style="grid-column:1/-1"><label>Notas</label><input type="text" id="abNotes" class="form-input" value="'+v('notes','')+'"></div>'
+    +'</div>'+(kind==='income'?'<div class="es-hint">Si Wise acreditó el 1° del mes siguiente, dejá el mes de la estadía en "Mes atribuido".</div>':'<div class="es-hint">Los montos en ARS se pasan a USD con el TC del mes atribuido.</div>')+act+'</div>';
+}
+
+// ── acciones ──
+async function abReload(){
+  await loadData();
+  try{renderInvestments();}catch(e){}
+  if(amCurrentAsset===DEPTO_ASSET)openAssetDetail(DEPTO_ASSET);
+}
+async function abEnsureMonth(k){
+  if(abMonthRow(k))return;
+  let fx=abFx(k);
+  if(!fx){try{fx=Math.round(await fetchBlueRate());}catch(e){fx=null;}}
+  if(!fx)throw new Error('Cargá primero el TC de '+mnName(k)+' en la pestaña P&L.');
+  const{error}=await sb.from('airbnb_months').insert({month_year:k,fx_rate:fx,commission_pct:20,status:'open'});
+  if(error)throw error;
+}
+async function abSaveMonth(){
+  if(abBusy)return;
+  const k=abMonth,fx=parseFloat(document.getElementById('abFx').value),pct=parseFloat(document.getElementById('abPct').value);
+  if(!(fx>0)){if(abMonthRow(k))alert('TC inválido (tiene que ser mayor a 0).');return;}
+  if(!(pct>=0&&pct<=100)){alert('Comisión inválida (0 a 100).');return;}
+  const mr=abMonthRow(k);
+  abBusy=true;
+  try{
+    const payload={month_year:k,fx_rate:fx,commission_pct:pct,status:mr?mr.status:'open',updated_at:new Date().toISOString()};
+    const{error}=mr?await sb.from('airbnb_months').update(payload).eq('id',mr.id):await sb.from('airbnb_months').insert(payload);
+    if(error)throw error;
+    setStatus('✓ '+mnName(k)+': TC '+fx+' · comisión '+pct+'%','ok');
+  }catch(e){alert('Error: '+(e.message||e));}
+  finally{abBusy=false;}
+  await abReload();
+}
+async function abSaveItem(){
+  if(abBusy||!abForm)return;
+  const g=id=>document.getElementById(id),err=g('abErr'),f=abForm;
+  const kind=f.kind;
+  const type=kind==='payment'?'julian_payment':g('abType').value;
+  const date=g('abDate').value;
+  const mk=kind==='payment'?abKeyOf(date):g('abMk').value;
+  const desc=g('abDesc').value.trim(),amt=parseFloat(g('abAmt').value);
+  const cur=kind==='payment'?'USD':g('abCur').value,notes=g('abNotes').value.trim();
+  if(!date){err.textContent='Poné la fecha';return;}
+  if(!abValidKey(mk)){err.textContent='Elegí el mes atribuido';return;}
+  if(!desc){err.textContent='Poné una descripción';return;}
+  if(!isFinite(amt)||amt===0){err.textContent='Monto inválido';return;}
+  if(kind!=='income'&&amt<0){err.textContent='El monto tiene que ser positivo';return;}
+  abBusy=true;err.textContent='Guardando…';
+  try{
+    if(kind!=='payment')await abEnsureMonth(mk);
+    const payload={month_year:mk,item_type:type,date,description:desc,amount:amt,currency:cur,notes:notes||null};
+    const{error}=f.id?await sb.from('airbnb_items').update(payload).eq('id',f.id):await sb.from('airbnb_items').insert(payload);
+    if(error)throw error;
+    abForm=null;
+    const mrow=abMonthRow(mk);
+    setStatus('✓ '+AB_TYPE_LBL[type]+' guardado'+(mrow&&mrow.status==='closed'&&kind!=='payment'?' · '+mnName(mk)+' está cerrado: volvé a sincronizar':''),'ok');
+  }catch(e){abBusy=false;err.textContent='Error: '+(e.message||e);return;}
+  abBusy=false;
+  await abReload();
+}
+async function abDeleteItem(id){
+  const it=(airbnb.items||[]).find(i=>i.id===id);if(!it||abBusy)return;
+  if(!confirm('¿Borrar "'+it.description+'" ('+(it.currency==='ARS'?abArs(abNum(it.amount)):abUsd(abNum(it.amount)))+')?'))return;
+  abBusy=true;
+  try{const{error}=await sb.from('airbnb_items').delete().eq('id',id);if(error)throw error;abForm=null;}
+  catch(e){alert('Error al borrar: '+(e.message||e));}
+  finally{abBusy=false;}
+  await abReload();
+}
+async function abCloseMonth(k){
+  if(abBusy)return;
+  const p=abPnl(k);
+  if(!p.fx){alert('Cargá primero el TC de '+mnName(k)+'.');return;}
+  if((k+'-01')<INCOME_CUTOFF){alert('Antes de '+INCOME_CUTOFF+' el Passive Income vive en el histórico.');return;}
+  const net=abR2(p.net),date=homeLastDay(k),ex=abIncomeEntries(k);
+  if(ex.length&&!abItems(k).length){alert(mnName(k)+' no tiene cobros ni gastos cargados en la app. Cargalos primero en "Cobros y Julián": si no, se pisaría el neto que ya está en Passive Income ('+ex.map(r=>abUsd(abNum(r.amount_usd))).join(' + ')+').');return;}
+  let msg='Cerrar '+mnName(k)+' y guardar en Passive Income (Airbnb):\n\nNeto '+abUsd(net)+' · fecha '+estefDay(date);
+  if(ex.length)msg+='\n\nReemplaza lo que ya estaba cargado: '+ex.map(r=>abUsd(abNum(r.amount_usd))).join(' + ');
+  if(!(p.gross>0))msg+='\n\n⚠ Este mes no tiene cobros cargados: el neto sale solo de los gastos.';
+  if(!confirm(msg))return;
+  abBusy=true;
+  try{
+    const mr=abMonthRow(k),now=new Date().toISOString();
+    const mp={month_year:k,fx_rate:p.fx,commission_pct:p.pct,status:'closed',updated_at:now};
+    const{error:e1}=mr?await sb.from('airbnb_months').update(mp).eq('id',mr.id):await sb.from('airbnb_months').insert(mp);
+    if(e1)throw e1;
+    const payload={date,category:'Passive Income',subcategory:'Airbnb',amount:net,currency:'USD',ars_per_usd:p.fx,amount_usd:net,note:'Airbnb neto '+mnName(k).toLowerCase()+' (P&L app)'};
+    if(ex.length){
+      const{error}=await sb.from('income_entries').update(payload).eq('id',ex[0].id);if(error)throw error;
+      for(const r of ex.slice(1)){const{error:e2}=await sb.from('income_entries').delete().eq('id',r.id);if(e2)throw e2;}
+    }else{const{error}=await sb.from('income_entries').insert(payload);if(error)throw error;}
+    setStatus('✓ '+mnName(k)+' cerrado · Passive Income Airbnb = '+abUsd(net),'ok');
+  }catch(e){alert('Error: '+(e.message||e));}
+  finally{abBusy=false;}
+  await abReload();
+}
+async function abReopenMonth(k){
+  const mr=abMonthRow(k);if(!mr||abBusy)return;
+  abBusy=true;
+  try{const{error}=await sb.from('airbnb_months').update({status:'open',updated_at:new Date().toISOString()}).eq('id',mr.id);if(error)throw error;}
+  catch(e){alert('Error: '+(e.message||e));}
+  finally{abBusy=false;}
+  await abReload();
+}
+async function abSaveService(){
+  if(abBusy||!abForm)return;
+  const g=id=>document.getElementById(id),err=g('abErr'),k=abMonth,item=abForm.item;
+  const amt=parseFloat(g('abAmt').value),cur=g('abCur').value,due=g('abDue').value,paid=g('abPaid').checked;
+  if(!isFinite(amt)||amt<=0){err.textContent='Monto inválido';return;}
+  const iso=k+'-01';
+  if(iso<CUTOFF_DATE){err.textContent='No se puede cargar un mes pre-cutoff';return;}
+  if((fixedRows||[]).some(r=>String(r.month_year).slice(0,7)===k&&r.item_name===item&&r.asset_name!==DEPTO_ASSET)){err.textContent='Ya hay un fijo personal llamado "'+item+'" en ese mes';return;}
+  abBusy=true;err.textContent='Guardando…';
+  try{
+    let fx=abFx(k);if(!fx){try{fx=await fetchBlueRate();}catch(e){fx=1450;}}
+    const amount_ars=cur==='ARS'?amt:abR2(amt*fx),amount_usd=cur==='USD'?amt:abR2(amt/fx);
+    const ex=deptoExpensesForMonth(k).find(r=>r.item_name===item);
+    const payload={month_year:iso,item_name:item,category:'fijo',amount:amt,currency:cur,ars_per_usd:fx,amount_ars,amount_usd,due_date:due||null,paid_date:paid?estefToday():null,asset_name:DEPTO_ASSET};
+    const{error}=ex?await sb.from('fixed_expenses').update(payload).eq('id',ex.id):await sb.from('fixed_expenses').insert(payload);
+    if(error)throw error;
+    abForm=null;setStatus('✓ '+item+' cargado en Gastos Fijos (Depto)','ok');
+  }catch(e){abBusy=false;err.textContent='Error: '+(e.message||e);return;}
+  abBusy=false;
+  await abReload();
+}
+async function abMarkPaid(id){
+  if(abBusy)return;abBusy=true;
+  try{const{error}=await sb.from('fixed_expenses').update({paid_date:estefToday()}).eq('id',id).eq('asset_name',DEPTO_ASSET);if(error)throw error;}
+  catch(e){alert('Error: '+(e.message||e));}
+  finally{abBusy=false;}
+  await abReload();
+}
+function abOnClick(e){
+  const b=e.target.closest('[data-ab]');if(!b)return;
+  const a=b.dataset.ab;
+  if(a==='tab'){abTab=b.dataset.t;abForm=null;renderAirbnbPanel();return;}
+  if(a==='prev'||a==='next'){abMonth=abShiftKey(abMonth,a==='prev'?-1:1);abForm=null;renderAirbnbPanel();return;}
+  if(a==='goMonth'){abMonth=b.dataset.k;abForm=null;renderAirbnbPanel();return;}
+  if(a==='new'){abForm={kind:b.dataset.kind};renderAirbnbPanel();return;}
+  if(a==='edit'){const it=(airbnb.items||[]).find(i=>i.id===b.dataset.id);if(!it)return;abForm={kind:it.item_type==='julian_payment'?'payment':AB_INCOME_TYPES.includes(it.item_type)?'income':'ops',id:it.id};renderAirbnbPanel();return;}
+  if(a==='cancel'){abForm=null;renderAirbnbPanel();return;}
+  if(a==='save'){abSaveItem();return;}
+  if(a==='del'){abDeleteItem(b.dataset.id);return;}
+  if(a==='close'){abCloseMonth(abMonth);return;}
+  if(a==='reopen'){abReopenMonth(abMonth);return;}
+  if(a==='svc'){abForm={kind:'service',item:b.dataset.item};renderAirbnbPanel();return;}
+  if(a==='svcsave'){abSaveService();return;}
+  if(a==='paid'){abMarkPaid(b.dataset.id);return;}
+}
+function abOnChange(e){
+  const t=e.target;
+  if(t.id==='abMonthSel'){if(abValidKey(t.value)){abMonth=t.value;abForm=null;renderAirbnbPanel();}return;}
+  if(t.id==='abFx'||t.id==='abPct'){abSaveMonth();return;}
+}
+
 // ── ASSET DETAIL MODAL ────────────────────────────────────────
 const assetModal=document.getElementById('assetModal');
 let amChartInst=null,amCurrentAsset=null;
@@ -5334,11 +5818,14 @@ function renderAssetAlert(asset){
   const mn=k=>['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'][+k.split('-')[1]-1];
   if(!r.missing.length){el.className='am-alert ok';el.innerHTML='✓ Renta al día'+(r.last?' · último mes cargado: <b>'+mn(r.last)+'</b>':'');return;}
   el.className='am-alert warn';
-  el.innerHTML='⚠️ <b>Se actualiza cada mes.</b> Falta cargar: '+r.missing.map(k=>'<button type="button" class="mchip" data-k="'+k+'">'+mn(k)+'</button>').join('')+'<span style="flex-basis:100%;font-size:11px;opacity:.85">Tocá un mes: te deja el formulario listo con esa fecha (si el mes dio pérdida, cargalo en negativo).</span>';
-  el.querySelectorAll('.mchip').forEach(b=>b.onclick=()=>{const k=b.dataset.k;const[y,m]=k.split('-').map(Number);const last=new Date(y,m,0);amPrefill({type:'retiro',date:k+'-'+String(last.getDate()).padStart(2,'0'),note:'renta '+mn(k).toLowerCase()});});
+  el.innerHTML='⚠️ <b>Se actualiza cada mes.</b> Falta cargar: '+r.missing.map(k=>'<button type="button" class="mchip" data-k="'+k+'">'+mn(k)+'</button>').join('')+'<span style="flex-basis:100%;font-size:11px;opacity:.85">'+(asset===DEPTO_ASSET&&abOk()?'Tocá un mes: abre su P&amp;L para cerrarlo y sincronizar el neto.':'Tocá un mes: te deja el formulario listo con esa fecha (si el mes dio pérdida, cargalo en negativo).')+'</span>';
+  el.querySelectorAll('.mchip').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(asset===DEPTO_ASSET&&abOk()){abMonth=k;abTab='pnl';abForm=null;renderAirbnbPanel();const p=document.getElementById('amAirbnb');if(p)p.scrollIntoView({block:'start',behavior:'smooth'});return;}const[y,m]=k.split('-').map(Number);const last=new Date(y,m,0);amPrefill({type:'retiro',date:k+'-'+String(last.getDate()).padStart(2,'0'),note:'renta '+mn(k).toLowerCase()});});
 }
 function openAssetDetail(asset){
+  if(amCurrentAsset!==asset){abForm=null;abMonth=null;}
   amCurrentAsset=asset;
+  const isDepto=asset===DEPTO_ASSET;
+  assetModal.querySelector('.modal').style.maxWidth=isDepto?'780px':'560px';
   const m=assetMetrics(asset);
   document.getElementById('amTitle').textContent=assetLabel(asset);
   const gCls=m.gain>=0?'pos':'neg';
@@ -5361,6 +5848,8 @@ function openAssetDetail(asset){
   }
   document.getElementById('amMetrics').innerHTML=cells.map(c=>'<div class="am-metric"><div class="lbl">'+c[0]+'</div><div class="val '+c[2]+'">'+c[1]+'</div></div>').join('');
   renderAssetAlert(asset);
+  const abEl=document.getElementById('amAirbnb');
+  if(isDepto){abEl.style.display='block';renderAirbnbPanel();}else{abEl.style.display='none';abEl.innerHTML='';}
   const vals=assetValuations(asset);
   if(amChartInst){amChartInst.destroy();amChartInst=null;}
   const chartWrap=document.getElementById('amChartWrap');
@@ -5373,8 +5862,11 @@ function openAssetDetail(asset){
     });
   }else{chartWrap.style.display='none';}
   const isPots=asset===LITTIO_POTS;
-  document.getElementById('amGenericAdd').style.display=isPots?'none':'block';
+  document.getElementById('amGenericAdd').style.display=(isPots||isDepto)?'none':'block';
+  document.getElementById('amSectionTitle').style.display=isDepto?'none':'';
+  document.getElementById('amFlows').style.display=isDepto?'none':'';
   document.getElementById('amPotsForm').style.display=isPots?'block':'none';
+  if(isDepto){chartWrap.style.display='none';assetModal.classList.add('active');return;}
   document.getElementById('amSectionTitle').textContent=isPots?'Pots de Littio':'Movimientos de capital';
   if(isPots){
     renderPotsPanel();
@@ -5404,7 +5896,7 @@ function openAssetDetail(asset){
   const di=document.getElementById('amDate');if(!di.value)di.value=new Date().toISOString().slice(0,10);
   assetModal.classList.add('active');
 }
-function closeAssetModal(){assetModal.classList.remove('active');if(amChartInst){amChartInst.destroy();amChartInst=null;}amCurrentAsset=null;}
+function closeAssetModal(){assetModal.classList.remove('active');abForm=null;abMonth=null;if(amChartInst){amChartInst.destroy();amChartInst=null;}amCurrentAsset=null;}
 document.getElementById('amClose').onclick=closeAssetModal;
 assetModal.onclick=function(e){if(e.target===assetModal)closeAssetModal();};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&assetModal.classList.contains('active'))closeAssetModal();});
