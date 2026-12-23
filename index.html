@@ -2590,7 +2590,8 @@ const homeEsc=s=>String(s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp
 function homeIncome(k,cat,sub){return (incomeRows||[]).filter(r=>String(r.date).slice(0,7)===k&&r.category===cat&&(!sub||r.subcategory===sub));}
 function homeIncomeSum(k,cat,sub){return homeIncome(k,cat,sub).reduce((s,r)=>s+(parseFloat(r.amount_usd)||0),0);}
 function homeNwRows(k){return (sbNwRows||[]).filter(r=>String(r.month_year).slice(0,7)===k);}
-function homeNwActiveItems(){return NW_GROUPS.flatMap(g=>g.items).filter(it=>{try{return !nwIsItemInactive(it);}catch(e){return true;}});}
+function homeNwActiveItems(){return NW_GROUPS.flatMap(g=>g.items).filter(it=>{if(it===JULIAN_DEBT)return false; // se sincroniza solo desde Airbnb: no es algo a cargar en el cierre
+  try{return !nwIsItemInactive(it);}catch(e){return true;}});}
 function homeFixedRows(k){return (fixedRows||[]).filter(r=>String(r.month_year).slice(0,7)===k&&!r.asset_name&&FIXED_ITEMS.includes(r.item_name)&&r.item_name!=='Megatlon');}
 // Vencimiento estimado de un fijo que todavía no tiene factura este mes: el día del vencimiento del mes anterior
 // (o del pago, si no se cargó vencimiento), buscando hasta 3 meses atrás. Devuelve {day, src} o null.
